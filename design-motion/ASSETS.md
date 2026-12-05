@@ -1,5 +1,13 @@
 # Источники
 
+Точечная карта версии 11:
+- `media/dots-russia.svg`: собственная точечная генерация из Natural Earth 1:50m, public domain — https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
+- `media/dots-moscow.svg` и `media/dots-sochi.svg`: собственная точечная генерация из GIS-Lab / OpenStreetMap через Click That Hood, историческая региональная геометрия 2013 года — https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson
+- Метаданные источника: https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.metadata.json
+- Региональные данные и их адаптация: © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright и https://opendatacommons.org/licenses/odbl/1-0/
+
+Векторные точечные основы доступны в этом репозитории. Геометрия используется для схемы, не для актуальных административных или кадастровых сведений. Метки и графика референса не копировались. Данные домов в production-массиве пустые.
+
 Карта версии 10: `media/geography-base.svg` — собственное SVG-представление физической географии на основе Natural Earth, public domain:
 - Суша: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
 - Реки: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_rivers_lake_centerlines.geojson
