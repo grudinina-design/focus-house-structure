@@ -148,7 +148,7 @@ body[data-page=home] .header.is-scrolled .header-actions,body[data-page=home] .h
 .project-price strong { font-size:1.5rem; font-weight:500; font-variant-numeric:tabular-nums; }
 .project-specs { font-size:.8125rem; }
 .project-price small { font-size:.75rem; }
-.house-summary h1 { font-size:clamp(36px,3.8vw,52px); text-transform:uppercase; line-height:1.1; }
+.house-summary h1 { font-size:clamp(36px,3.8vw,52px); text-transform:uppercase; line-height:1.1; overflow-wrap:anywhere; }
 .house-summary h1 small { text-transform:none; letter-spacing:0; }
 .house-price strong { font-size:2.5rem; font-weight:500; font-variant-numeric:tabular-nums; }
 .gallery-main { border-radius:20px; }
@@ -724,20 +724,49 @@ body[data-page=home] .header:not(.is-scrolled) .menu-toggle { background:#ffffff
 @media(max-width:380px) { .model-choices { grid-template-columns:minmax(0,1fr); } }
 
 /* Editorial detail pages use the same outer rails and grid nodes as the home. */
+/* Keep clear space around the supplied vector in both header states. */
 .brand-logo { display:block; width:144px; height:auto; aspect-ratio:100/48; object-fit:contain; }
 .footer .brand-logo { width:176px; }
-body[data-page=home] .header .brand { padding:8px 12px; background:#ffffffed; border-radius:12px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
-body[data-page=home] .header .brand-logo { width:132px; }
-body[data-page=home] .header.is-scrolled .brand { padding:6px 12px; }
-body[data-page=home] .header.is-scrolled .brand-logo { width:112px; }
+.header-inner { height:104px; }
+.header .brand-logo { width:120px; }
+body[data-page=home] .header .brand { padding:16px 20px; background:#ffffffed; border-radius:16px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+body[data-page=home] .header .brand-logo { width:112px; }
+body[data-page=home] .header.is-scrolled .header-inner { height:88px; }
+body[data-page=home] .header.is-scrolled .brand { padding:12px 20px; }
+body[data-page=home] .header.is-scrolled .brand-logo { width:96px; }
+@media(max-width:1024px) { .header-inner { height:96px; } }
 @media(max-width:600px) {
- .header .brand-logo { width:112px; }
- body[data-page=home] .header .brand { padding:6px 8px; }
- body[data-page=home] .header .brand-logo { width:112px; }
- body[data-page=home] .header.is-scrolled .brand { padding:5px 8px; }
- body[data-page=home] .header.is-scrolled .brand-logo { width:100px; }
+ .header-inner { height:88px; }
+ .header .brand-logo { width:100px; }
+ body[data-page=home] .header .brand { padding:12px 16px; }
+ body[data-page=home] .header .brand-logo { width:96px; }
+ body[data-page=home] .header.is-scrolled .header-inner { height:72px; }
+ body[data-page=home] .header.is-scrolled .brand { padding:10px 16px; }
+ body[data-page=home] .header.is-scrolled .brand-logo { width:84px; }
  .footer .brand-logo { width:160px; }
 }
+
+/* Landscape catalogue previews and separately prepared portrait showcase renders. */
+body[data-page=projects] .project-img { aspect-ratio:16/9; }
+body[data-page=projects] .project-img img { object-fit:contain; }
+body[data-page=projects] .project-img:hover img { transform:none; }
+.bw-project,.bw-project-card:first-child .bw-project { aspect-ratio:4/5; }
+.bw-project>img { object-fit:contain; }
+.bw-project:hover>img { transform:none; }
+.bw-project-card { container-type:inline-size; }
+@container (max-width:480px) {
+ .bw-project,.bw-project-card:first-child .bw-project { display:grid; aspect-ratio:auto; }
+ .bw-project>img { position:relative; inset:auto; grid-area:1/1; height:auto; aspect-ratio:4/5; }
+ .project-glass { top:12px; left:12px; width:calc(100% - 24px); padding:16px; }
+ .project-glass h3,.bw-project-card:first-child .project-glass h3 { font-size:clamp(20px,6cqi,26px); }
+ .project-glass p { margin-block-start:8px; font-size:12px; line-height:1.5; }
+ .project-glass>span { display:none; }
+ .project-cutout { grid-area:2/1; position:relative; inset:auto; width:100%; padding:20px 0 0; border-radius:0; }
+ .project-cutout:before,.project-cutout:after { display:none; }
+ .project-open-label { margin-block-start:12px; }
+ .project-eye { position:relative; grid-area:1/1; align-self:end; justify-self:start; inset:auto; margin:16px; width:44px; height:44px; }
+}
+
 .page-sections { display:flex; flex-wrap:wrap; gap:8px 24px; padding-block:8px 24px; margin-bottom:32px; border-bottom:1px solid var(--line); }
 .page-sections a { display:flex; align-items:center; gap:12px; min-height:44px; font-size:.875rem; text-decoration:none; }
 .page-sections svg { width:16px; height:16px; }
