@@ -1,5 +1,12 @@
 # Источники
 
+Карта версии 10: `media/geography-base.svg` — собственное SVG-представление физической географии на основе Natural Earth, public domain:
+- Суша: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
+- Реки: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_rivers_lake_centerlines.geojson
+- Условия Natural Earth: https://www.naturalearthdata.com/about/terms-of-use/
+
+Исходный дизайн Blackwood не использовался как графический актив. Координаты региональных центров служат ориентирами, не координатами частных домов.
+
 Рендеры, цены, комплектации и дополнительные работы: ранее собранный каталог focus-dom.ru. Требуют подтверждения перед запуском.
 
 Фото и изображения:
