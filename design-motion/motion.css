@@ -700,6 +700,9 @@ body[data-page=home] .header:not(.is-scrolled) .menu-toggle { background:#ffffff
 @media(max-width:767px) { .addon-help-toggle { flex-basis:44px; width:44px; height:44px; padding:10px; } .addon-title>label { padding-block:10px; } .addon-row input[type=checkbox] { margin-block-start:12px; } }
 @media(max-width:600px) { .addon-row { display:grid; grid-template-columns:20px minmax(0,1fr); gap:10px 12px; } .addon-copy,.addon-row>.qty,.addon-row>strong { grid-column:2; } .addon-row>.qty { justify-self:start; } .addon-row>strong { padding:0; } .addon-help { padding:14px; font-size:.875rem; } }
 .house-head>div { min-width:0; }
+.gallery-thumbs { flex-wrap:wrap; gap:10px; }
+.gallery-thumbs button { flex:0 0 84px; width:84px; height:64px; }
+@media(max-width:600px) { .gallery-thumbs button { flex-basis:72px; width:72px; height:56px; } }
 .addon-help-toggle { scroll-margin-block-end:96px; }
 
 /* One catalog card per family, exact price for its displayed model. */
