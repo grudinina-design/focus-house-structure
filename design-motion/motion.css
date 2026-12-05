@@ -750,21 +750,45 @@ body[data-page=home] .header.is-scrolled .brand-logo { width:96px; }
 body[data-page=projects] .project-img { aspect-ratio:16/9; }
 body[data-page=projects] .project-img img { object-fit:contain; }
 body[data-page=projects] .project-img:hover img { transform:none; }
-.bw-project,.bw-project-card:first-child .bw-project { aspect-ratio:4/5; }
-.bw-project>img { object-fit:contain; }
+/* Compact home cards keep only the central part of the prepared environment. */
+.bw-projects { align-items:flex-start; }
+.bw-project-card,.bw-project-card:first-child { flex-basis:calc((100% - 48px)/3); container-type:inline-size; }
+.bw-project,.bw-project-card:first-child .bw-project { display:grid; aspect-ratio:auto; background:transparent; }
+.bw-project>img { position:relative; inset:auto; grid-area:1/1; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 50%; border-radius:20px; }
 .bw-project:hover>img { transform:none; }
-.bw-project-card { container-type:inline-size; }
-@container (max-width:480px) {
- .bw-project,.bw-project-card:first-child .bw-project { display:grid; aspect-ratio:auto; }
- .bw-project>img { position:relative; inset:auto; grid-area:1/1; height:auto; aspect-ratio:4/5; }
- .project-glass { top:12px; left:12px; width:calc(100% - 24px); padding:16px; }
- .project-glass h3,.bw-project-card:first-child .project-glass h3 { font-size:clamp(20px,6cqi,26px); }
- .project-glass p { margin-block-start:8px; font-size:12px; line-height:1.5; }
- .project-glass>span { display:none; }
- .project-cutout { grid-area:2/1; position:relative; inset:auto; width:100%; padding:20px 0 0; border-radius:0; }
- .project-cutout:before,.project-cutout:after { display:none; }
- .project-open-label { margin-block-start:12px; }
- .project-eye { position:relative; grid-area:1/1; align-self:end; justify-self:start; inset:auto; margin:16px; width:44px; height:44px; }
+.project-glass { top:12px; left:12px; width:calc(100% - 24px); max-width:none; padding:16px; }
+.project-glass h3,.bw-project-card:first-child .project-glass h3 { font-size:clamp(20px,5.5cqi,28px); }
+.project-glass p { margin-block-start:8px; font-size:12px; line-height:1.5; }
+.project-glass>span { display:none; }
+.project-cutout { grid-area:2/1; position:relative; inset:auto; width:100%; padding:16px 0 0; border-radius:0; }
+.project-cutout:before,.project-cutout:after { display:none; }
+.project-model-specs { margin-block-end:8px; font-size:.8125rem; color:var(--muted); }
+.project-cutout strong { font-size:clamp(24px,6cqi,32px); }
+.project-open-label { margin-block-start:8px; }
+.project-eye { position:relative; grid-area:1/1; align-self:end; justify-self:start; inset:auto; margin:16px; width:44px; height:44px; }
+@media(max-width:1100px) {
+ .bw-project-card,.bw-project-card:first-child { flex-basis:calc((100% - 20px)/2); }
+ .bw-projects { gap:20px; }
+}
+@media(max-width:600px) {
+ .bw-project-card,.bw-project-card:first-child { flex-basis:min(82%,400px); }
+ .bw-projects { gap:16px; }
+ .project-glass { top:10px; left:10px; width:calc(100% - 20px); padding:10px; }
+ .project-glass h3,.bw-project-card:first-child .project-glass h3 { font-size:18px; }
+}
+
+/* Real object photos remain uncropped; their captions no longer cover the facade. */
+.bw-built .built-card .case-image img,.bw-built .built-card:nth-child(2) .case-image img { height:auto; aspect-ratio:16/9; object-fit:contain; }
+.bw-built .case-visual { overflow:visible; }
+.bw-built .case-image { height:auto; position:relative; border-radius:20px; overflow:hidden; }
+.bw-built .case-label { position:static; max-width:none; padding:16px 0 0; border-radius:0; background:none; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.bw-built .case-label h3 { color:var(--forest); font-size:clamp(22px,1.8vw,28px); }
+.bw-built .case-label p { display:none; }
+.bw-built .case-caption { padding-block-start:12px; gap:16px; }
+@media(max-width:600px) {
+ .bw-built .built-grid { gap:28px; }
+ .bw-built .case-caption { flex-direction:column; gap:4px; }
+ .bw-built .case-caption p { max-width:none; }
 }
 
 .page-sections { display:flex; flex-wrap:wrap; gap:8px 24px; padding-block:8px 24px; margin-bottom:32px; border-bottom:1px solid var(--line); }
