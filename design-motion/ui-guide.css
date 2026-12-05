@@ -1,0 +1,51 @@
+/* Reference page only. Customer-facing layouts keep their existing styles. */
+.interface-guide { padding-block-end:var(--section-space); }
+.interface-guide .page-head p { max-width:64ch; }
+.interface-guide .ui-block { scroll-margin-block-start:120px; }
+.interface-guide .guide-intro { margin-block-end:24px; color:var(--muted); }
+.interface-guide .guide-brand-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.interface-guide .guide-brand-preview { display:flex; flex-direction:column; justify-content:space-between; align-items:start; gap:28px; min-height:200px; padding:24px; border:1px solid var(--line); border-radius:18px; }
+.interface-guide .guide-brand-preview>img { width:120px; height:auto; object-fit:contain; }
+.interface-guide .guide-brand-preview p { font-size:.875rem; }
+.interface-guide .guide-brand-photo { background:linear-gradient(#0b2a2533,#0b2a2566),url('media/editorial/project-table-v19.webp') center/cover; color:white; }
+.interface-guide .guide-logo-plate { display:block; padding:16px 20px; border-radius:16px; background:#ffffffed; backdrop-filter:blur(16px); }
+.interface-guide .guide-logo-plate img { width:112px; height:auto; object-fit:contain; }
+.interface-guide .guide-rules { margin:24px 0 0; }
+.interface-guide .guide-rules>div { display:grid; grid-template-columns:minmax(150px,.42fr) minmax(0,1fr); gap:24px; padding-block:16px; border-block-end:1px solid var(--line); }
+.interface-guide .guide-rules dt { font-weight:500; }
+.interface-guide .guide-rules dd { margin:0; max-width:78ch; color:var(--muted); overflow-wrap:anywhere; }
+.interface-guide .guide-rules a { color:var(--forest); }
+.interface-guide .swatches { margin-block-start:32px; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.interface-guide .swatch>div { height:104px; }
+.interface-guide .swatch p { max-width:none; }
+.interface-guide .swatch code { font:inherit; font-variant-numeric:tabular-nums; }
+.interface-guide .guide-note { padding:20px; margin-block-start:24px; border-radius:12px; background:var(--surface); color:var(--muted); font-size:.875rem; }
+.interface-guide .guide-type-example { padding:32px; border-radius:16px; background:var(--surface); }
+.interface-guide .guide-type-example h3 { font-size:clamp(30px,4vw,56px); line-height:1.1; max-width:23ch; }
+.interface-guide .guide-grid-demo { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.interface-guide .guide-grid-demo .grid-cell { padding:24px; }
+.interface-guide .guide-grid-demo h3 { font-size:22px; }
+.interface-guide .guide-grid-demo p { margin-block-start:16px; color:var(--muted); }
+.interface-guide .guide-subtitle { margin-block:40px 24px; font-size:28px; }
+.interface-guide .project-grid { margin-block-start:24px; }
+.interface-guide .project-img { aspect-ratio:16/9; }
+.interface-guide .project-img img { object-fit:contain; }
+.interface-guide .project-img:hover img { transform:none; }
+.interface-guide .guide-form-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+.interface-guide .guide-form-description .guide-rules { margin:0; }
+.interface-guide .guide-form-description .guide-rules>div { grid-template-columns:minmax(0,1fr); gap:8px; }
+.interface-guide .included { margin-block-end:16px; }
+@media(max-width:1000px) {
+ .interface-guide .guide-form-grid { grid-template-columns:minmax(0,1fr); }
+ .interface-guide .swatches { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+ .interface-guide .guide-brand-grid,.interface-guide .guide-grid-demo { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:600px) {
+ .interface-guide .ui-block h2 { font-size:28px; }
+ .interface-guide .guide-rules>div { grid-template-columns:minmax(0,1fr); gap:8px; }
+ .interface-guide .swatches { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .interface-guide .guide-type-example { padding:24px; }
+ .interface-guide .guide-grid-demo .grid-cell { padding:24px; }
+}
