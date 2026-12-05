@@ -1,6 +1,6 @@
 # Источники
 
-Точечная карта версии 11:
+Точечная карта версий 11–12:
 - `media/dots-russia.svg`: собственная точечная генерация из Natural Earth 1:50m, public domain — https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
 - `media/dots-moscow.svg` и `media/dots-sochi.svg`: собственная точечная генерация из GIS-Lab / OpenStreetMap через Click That Hood, историческая региональная геометрия 2013 года — https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson
 - Метаданные источника: https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.metadata.json
