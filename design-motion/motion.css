@@ -721,6 +721,20 @@ body[data-page=home] .header:not(.is-scrolled) .menu-toggle { background:#ffffff
 @media(max-width:380px) { .model-choices { grid-template-columns:minmax(0,1fr); } }
 
 /* Editorial detail pages use the same outer rails and grid nodes as the home. */
+.brand-logo { display:block; width:144px; height:auto; aspect-ratio:100/48; object-fit:contain; }
+.footer .brand-logo { width:176px; }
+body[data-page=home] .header .brand { padding:8px 12px; background:#ffffffed; border-radius:12px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+body[data-page=home] .header .brand-logo { width:132px; }
+body[data-page=home] .header.is-scrolled .brand { padding:6px 12px; }
+body[data-page=home] .header.is-scrolled .brand-logo { width:112px; }
+@media(max-width:600px) {
+ .header .brand-logo { width:112px; }
+ body[data-page=home] .header .brand { padding:6px 8px; }
+ body[data-page=home] .header .brand-logo { width:112px; }
+ body[data-page=home] .header.is-scrolled .brand { padding:5px 8px; }
+ body[data-page=home] .header.is-scrolled .brand-logo { width:100px; }
+ .footer .brand-logo { width:160px; }
+}
 .page-sections { display:flex; flex-wrap:wrap; gap:8px 24px; padding-block:8px 24px; margin-bottom:32px; border-bottom:1px solid var(--line); }
 .page-sections a { display:flex; align-items:center; gap:12px; min-height:44px; font-size:.875rem; text-decoration:none; }
 .page-sections svg { width:16px; height:16px; }

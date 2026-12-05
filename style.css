@@ -9,3 +9,4 @@
 .optional-features{margin-top:24px;border:1px solid var(--line);border-radius:18px;padding:20px 24px}.optional-features h3{font-size:21px;font-weight:500;line-height:1.5}.optional-features ul{margin-top:18px;max-width:90ch}
 @media(max-width:560px){.optional-features{padding:20px}}
 @media print{.optional-features{padding:16px}.optional-features{break-inside:avoid}}
+.presentation-logo{display:block;width:132px;height:auto;aspect-ratio:100/48;object-fit:contain}footer .presentation-logo{width:120px}@media(max-width:560px){.header .presentation-logo{width:110px}}
