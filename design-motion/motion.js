@@ -48,7 +48,13 @@
    });
   });
   observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer.unobserve(entry.target);}});},{threshold:.15,rootMargin:'0px 0px -5% 0px'});
-  document.documentElement.classList.add('heading-motion');headings.forEach(h=>observer.observe(h));
+  document.documentElement.classList.add('heading-motion');
+  let started=false;
+  const start=()=>{if(started)return;started=true;if(reduce?.matches){revealAll();return;}headings.forEach(h=>observer.observe(h));};
+  if(document.documentElement.classList.contains('intro-active')&&!document.documentElement.classList.contains('intro-leaving')){
+   document.addEventListener('focus:intro-reveal',start,{once:true});
+   setTimeout(start,2100); // Keep headings visible even if the entrance script fails.
+  }else start();
   reduce?.addEventListener?.('change',e=>{if(e.matches)revealAll();});
  } catch {revealAll();}
 })();
