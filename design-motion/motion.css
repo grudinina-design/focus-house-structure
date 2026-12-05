@@ -910,3 +910,6 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 @media(max-width:600px) { .image-dialog[data-album]>.lightbox-image { height:40dvh; } }
 .image-dialog { padding-block-start:64px; }
 .image-dialog .dialog-close { width:44px; height:44px; min-height:44px; }
+
+/* Purpose-prepared wide photographs fill their matching 16:9 preview frame. */
+.live-built-grid .case-card .case-image img.case-cover-prepared { object-fit:cover; }
