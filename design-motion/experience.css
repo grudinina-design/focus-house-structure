@@ -2,11 +2,6 @@
 .site-intro { display:none; }
 html.intro-active .site-intro { display:block!important; position:fixed; inset:0; z-index:200; isolation:isolate; color:var(--forest,#0b2a25); pointer-events:none; animation:intro-safety 1ms 3400ms forwards; transition:opacity 180ms ease-out; }
 .intro-backdrop { position:absolute; inset:0; background:var(--surface,#f3f6f4); z-index:-1; }
-.intro-meta { position:absolute; inset-inline:var(--site-rail,5vw); display:flex; justify-content:space-between; align-items:center; gap:24px; font-size:11px; font-weight:500; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; transition:opacity 200ms ease-out; }
-.intro-meta--top { top:max(28px,env(safe-area-inset-top)); }
-.intro-meta--bottom { bottom:max(28px,env(safe-area-inset-bottom)); }
-.intro-meta span:last-child { color:var(--muted,#52615a); text-align:right; }
-.intro-meta i { width:7px; height:7px; display:inline-block; background:var(--yellow,#fbc001); margin-inline-end:10px; }
 .intro-stage { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; gap:40px; transition:opacity 200ms ease-out; }
 .intro-brand { position:relative; width:clamp(224px,25vw,340px); max-width:calc(100vw - 80px); animation:intro-appear 400ms ease-out both; }
 .intro-logo { display:block; width:100%; height:auto; }
@@ -23,7 +18,7 @@ html.intro-active .site-intro { display:block!important; position:fixed; inset:0
 .intro-view { display:none; position:absolute; background:var(--yellow,#fbc001); overflow:hidden; isolation:isolate; }
 .intro-photo { position:absolute; inset:0; isolation:isolate; overflow:hidden; opacity:0; }
 html.intro-launching .intro-view { display:block; }
-html.intro-launching .intro-stage,html.intro-launching .intro-meta { opacity:0; }
+html.intro-launching .intro-stage { opacity:0; }
 html.intro-leaving .site-intro { opacity:0; }
 /* Avoid a second camera zoom after the larger, shared-element movement. */
 html.intro-shown .bw-hero-image { animation:none; transform:none; }
@@ -48,17 +43,11 @@ html.intro-shown .bw-hero-image { animation:none; transform:none; }
 }
 @media(max-width:600px) {
  .intro-stage { gap:32px; }
- .intro-meta { inset-inline:24px; font-size:10px; letter-spacing:.035em; }
- .intro-meta--top { align-items:start; }
- .intro-meta--top span:last-child { max-width:14ch; }
- .intro-meta--bottom span:first-child { max-width:18ch; }
  .intro-caption { font-size:10px; }
 }
 @media(max-height:520px) {
  .intro-brand { width:200px; }
  .intro-stage { gap:20px; }
- .intro-meta--top { top:max(16px,env(safe-area-inset-top)); }
- .intro-meta--bottom { bottom:max(16px,env(safe-area-inset-bottom)); }
 }
 @media(prefers-reduced-motion:reduce),(forced-colors:active) { html.intro-active .site-intro,.focus-pointer { display:none!important; } }
 @media print { .site-intro,.focus-pointer { display:none!important; } }
