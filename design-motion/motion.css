@@ -913,3 +913,14 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 
 /* Purpose-prepared wide photographs fill their matching 16:9 preview frame. */
 .live-built-grid .case-card .case-image img.case-cover-prepared { object-fit:cover; }
+
+/* Bound Russian prepositions must fit compact card and panel headings. */
+@media (min-width:601px) and (max-width:900px) {
+ .project-info h3 { font-size:1.3125rem; }
+}
+@media (max-width:360px) {
+ .project-glass h3,.bw-project-card:first-child .project-glass h3 { font-size:.9375rem; }
+ .faq h2,.consult-panel h2 { font-size:1.6875rem; }
+ .page-head h1 { font-size:1.75rem; }
+ .picker-area .choices>.choice[data-choice=""] { grid-column:1/-1; }
+}

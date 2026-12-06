@@ -37,7 +37,8 @@
    let index=0;
    heading.querySelectorAll('.heading-lead,.heading-tone').forEach(part=>{
     const fragment=document.createDocumentFragment();
-    part.textContent.split(/(\s+)/).forEach(token=>{
+    // NBSP belongs inside the same word mask as its following word.
+    part.textContent.split(/([ \t\r\n]+)/).forEach(token=>{
      if(!token)return;
      if(/^\s+$/.test(token)){fragment.append(document.createTextNode(token));return;}
      const mask=document.createElement('span'),word=document.createElement('span');

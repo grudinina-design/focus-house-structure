@@ -59,7 +59,7 @@
  function replay(){
   if(reduced.matches||contrast.matches)return;
   // The guide replays the actual entrance on the home page, with its real hero.
-  location.assign('index.html?v=23&intro=play');
+  location.assign('index.html?v=24&intro=play');
  }
  function ready(){
   if(introActive){
