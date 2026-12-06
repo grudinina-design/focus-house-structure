@@ -747,9 +747,9 @@ body[data-page=home] .header.is-scrolled .brand-logo { width:96px; }
 }
 
 /* Landscape catalogue previews and separately prepared portrait showcase renders. */
-body[data-page=projects] .project-img { aspect-ratio:16/9; }
-body[data-page=projects] .project-img img { object-fit:contain; }
-body[data-page=projects] .project-img:hover img { transform:none; }
+.project-grid .project-img { aspect-ratio:16/9; }
+.project-grid .project-img img { object-fit:contain; }
+.project-grid .project-card:hover .project-img img { transform:none; }
 /* Compact home cards keep only the central part of the prepared environment. */
 .bw-projects { align-items:flex-start; }
 .bw-project-card,.bw-project-card:first-child { flex-basis:calc((100% - 48px)/3); container-type:inline-size; }
@@ -924,3 +924,19 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
  .page-head h1 { font-size:1.75rem; }
  .picker-area .choices>.choice[data-choice=""] { grid-column:1/-1; }
 }
+
+/* Mobile project reading order and whole-word project names. */
+.house-summary h1 { --house-title-base:clamp(36px,3.8vw,52px); font-size:var(--house-title-size,var(--house-title-base)); overflow-wrap:normal; word-break:normal; hyphens:none; }
+.house-summary h1 .heading-word { white-space:nowrap; }
+@media(max-width:1023px) { .house-summary h1 { --house-title-base:2.25rem; } }
+@media(max-width:767px) {
+ .house-summary h1 { --house-title-base:clamp(32px,7.8vw,42px); }
+ .house-summary>.house-gallery { margin-block:24px; }
+ .house-gallery .gallery-thumbs { flex-wrap:nowrap; overflow-x:auto; padding-block-end:4px; }
+}
+/* Explicit button colors prevent iOS from applying its default blue tint. */
+.tabs button,button.text-link { color:var(--forest); -webkit-text-fill-color:currentColor; -webkit-appearance:none; appearance:none; }
+.tabs button[aria-pressed=true] { color:white; background:var(--forest); }
+
+.house-summary .spec-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.house-summary .spec-grid dd.spec-fallback { font-size:.875rem; line-height:1.5; }
