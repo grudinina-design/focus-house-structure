@@ -5,57 +5,84 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const fine=matchMedia('(hover: hover) and (pointer: fine)');
  const contrast=matchMedia('(forced-colors: active)');
- const key='focus-intro-v21';
+ const key='focus-intro-v22';
  const started=performance.now();
  let seen=false;
  try {seen=sessionStorage.getItem(key)==='seen';}catch{/* Storage is optional. */}
  const navigation=performance.getEntriesByType?.('navigation')[0];
- const eligible=!contrast.matches&&!reduced.matches&&!navigator.connection?.saveData&&!location.hash&&navigation?.type!=='back_forward';
- let introActive=eligible&&!seen;
+ const isHome=/\/(?:index\.html)?$/.test(location.pathname);
+ const replayRequested=new URLSearchParams(location.search).get('intro')==='play';
+ const eligible=isHome&&!contrast.matches&&!reduced.matches&&!navigator.connection?.saveData&&!location.hash&&navigation?.type!=='back_forward';
+ let introActive=eligible&&(!seen||replayRequested),launching=false;
  let finishTimer,removeTimer,hardStop;
- function reveal(){
+ let animations=[];
+ function cleanup(){
+  root.classList.remove('intro-active','intro-launching','intro-leaving');
+  animations.forEach(animation=>animation.cancel());animations=[];
+  document.querySelector('.intro-photo')?.replaceChildren();
+ }
+ function finish(immediate=false){
   if(!introActive)return;
   introActive=false;
   clearTimeout(finishTimer);clearTimeout(hardStop);
-  root.classList.add('intro-leaving');
-  // Start heading reveals with the curtain, rather than behind it.
   document.dispatchEvent(new Event('focus:intro-reveal'));
-  removeTimer=setTimeout(()=>{root.classList.remove('intro-active','intro-leaving');},420);
+  if(immediate){clearTimeout(removeTimer);cleanup();}
+  else {root.classList.add('intro-leaving');removeTimer=setTimeout(cleanup,180);}
+ }
+ function launch(){
+  if(!introActive||launching)return;
+  const hero=document.querySelector('.bw-hero'),seed=document.querySelector('[data-intro-seed]');
+  const view=document.querySelector('.intro-view'),photo=document.querySelector('.intro-photo');
+  const image=hero?.querySelector('.bw-hero-image');
+  if(!hero||!seed||!view?.animate||!image?.naturalWidth||window.scrollY>8){finish(true);return;}
+  launching=true;clearTimeout(finishTimer);clearTimeout(hardStop);
+  const target=hero.getBoundingClientRect(),origin=seed.getBoundingClientRect();
+  // One stable, full-size photo is revealed by the growing window; it never stretches.
+  Object.assign(view.style,{left:target.left+'px',top:target.top+'px',width:target.width+'px',height:target.height+'px',borderRadius:getComputedStyle(hero).borderRadius});
+  photo.replaceChildren(...['.bw-hero-camera','.bw-hero-shade'].map(selector=>hero.querySelector(selector).cloneNode(true)));
+  const top=origin.top-target.top,left=origin.left-target.left;
+  const from=`inset(${top}px ${target.width-left-origin.width}px ${target.height-top-origin.height}px ${left}px round 0px)`;
+  root.classList.add('intro-launching');
+  const grow=view.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round '+getComputedStyle(hero).borderRadius+')'}],{duration:860,easing:'cubic-bezier(.76,0,.24,1)',fill:'both'});
+  const develop=photo.animate([{opacity:0,offset:0},{opacity:0,offset:.12},{opacity:1,offset:.62},{opacity:1,offset:1}],{duration:860,fill:'both'});
+  animations=[grow,develop];
+  grow.finished.then(()=>finish()).catch(()=>{/* User input may cancel the reveal. */});
+  hardStop=setTimeout(()=>finish(true),1100);
  }
  function remember(){try{sessionStorage.setItem(key,'seen');}catch{/* No persistence required. */}}
  if(introActive){
-  root.classList.add('intro-active');
+  root.classList.add('intro-active','intro-shown');
   remember();
   // Independent of images, fonts, app.js, and window.load.
-  hardStop=setTimeout(reveal,1600);
+  hardStop=setTimeout(launch,1600);
  }
  function replay(){
-  if(reduced.matches)return;
-  clearTimeout(removeTimer);clearTimeout(finishTimer);clearTimeout(hardStop);
-  root.classList.remove('intro-active','intro-leaving');
-  void root.offsetWidth;
-  introActive=true;root.classList.add('intro-active');
-  finishTimer=setTimeout(reveal,1050);
+  if(reduced.matches||contrast.matches)return;
+  // The guide replays the actual entrance on the home page, with its real hero.
+  location.assign('index.html?v=22&intro=play');
  }
  function ready(){
   if(introActive){
-   const image=document.querySelector('main img:not([loading="lazy"])');
-   const assets=Promise.allSettled([document.fonts?.ready,image?.decode?.()]);
-   assets.then(()=>{if(introActive)finishTimer=setTimeout(reveal,Math.max(0,900-(performance.now()-started)));});
+   if(replayRequested)window.scrollTo({top:0,behavior:'instant'});
+   const image=document.querySelector('.bw-hero-image'),logo=document.querySelector('.intro-logo');
+   const assets=Promise.allSettled([document.fonts?.ready,image?.decode?.(),logo?.decode?.()]);
+   assets.then(()=>{if(introActive&&!launching)finishTimer=setTimeout(launch,Math.max(0,700-(performance.now()-started)));});
   }
-  document.addEventListener('keydown',reveal,{capture:true});
-  document.addEventListener('pointerdown',reveal,{capture:true,passive:true});
-  window.addEventListener('wheel',reveal,{passive:true});
-  window.addEventListener('pagehide',()=>{reveal();root.classList.remove('intro-active','intro-leaving');});
-  window.addEventListener('pageshow',e=>{if(e.persisted)root.classList.remove('intro-active','intro-leaving');});
+  const skip=()=>finish(true);
+  document.addEventListener('keydown',skip,{capture:true});
+  document.addEventListener('pointerdown',skip,{capture:true,passive:true});
+  window.addEventListener('wheel',skip,{passive:true});
+  window.addEventListener('resize',skip,{passive:true});
+  window.addEventListener('pagehide',()=>{skip();cleanup();});
+  window.addEventListener('pageshow',e=>{if(e.persisted)cleanup();});
   document.querySelectorAll('[data-replay-intro]').forEach(button=>{
-   button.disabled=reduced.matches;
+   button.disabled=reduced.matches||contrast.matches;
    button.addEventListener('click',replay);
-   reduced.addEventListener('change',()=>{button.disabled=reduced.matches;});
+   [reduced,contrast].forEach(query=>query.addEventListener('change',()=>{button.disabled=reduced.matches||contrast.matches;}));
   });
   initPointer();
  }
- reduced.addEventListener('change',()=>{if(reduced.matches)reveal();});
+ [reduced,contrast].forEach(query=>query.addEventListener('change',()=>{if(query.matches)finish(true);}));
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 
  function initPointer(){
