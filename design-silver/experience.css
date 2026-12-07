@@ -1,0 +1,53 @@
+/* The original logo stays intact. A decorative copy of its fourth window tile reveals the real hero. */
+.site-intro { display:none; }
+html.intro-active .site-intro { display:block!important; position:fixed; inset:0; z-index:200; isolation:isolate; color:var(--forest,#191919); pointer-events:none; animation:intro-safety 1ms 3400ms forwards; transition:opacity 180ms ease-out; }
+.intro-backdrop { position:absolute; inset:0; background:var(--surface,#f4f4f4); z-index:-1; }
+.intro-stage { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; gap:40px; transition:opacity 200ms ease-out; }
+.intro-brand { position:relative; width:clamp(224px,25vw,340px); max-width:calc(100vw - 80px); animation:intro-appear 400ms ease-out both; }
+.intro-logo { display:block; width:100%; height:auto; }
+.intro-tile { position:absolute; width:2.458%; height:5.118%; background:var(--surface,#f4f4f4); }
+.intro-tile:after { content:''; position:absolute; inset:0; background:var(--yellow,#c5c7ca); animation:intro-tile 900ms ease-in-out infinite; }
+.intro-tile--1 { left:74.331%; top:22.445%; }
+.intro-tile--2 { left:77.666%; top:22.445%; }
+.intro-tile--3 { left:74.331%; top:29.395%; }
+.intro-tile--4 { left:77.666%; top:29.395%; }
+.intro-tile--2:after { animation-delay:100ms; }
+.intro-tile--3:after { animation-delay:200ms; }
+.intro-tile--4:after { animation-delay:300ms; }
+.intro-caption { font-size:11px; font-weight:500; letter-spacing:.12em; line-height:1.6; text-align:center; text-transform:uppercase; animation:intro-appear 450ms 120ms both; }
+.intro-view { display:none; position:absolute; background:var(--yellow,#c5c7ca); overflow:hidden; isolation:isolate; }
+.intro-photo { position:absolute; inset:0; isolation:isolate; overflow:hidden; opacity:0; }
+html.intro-launching .intro-view { display:block; }
+html.intro-launching .intro-stage { opacity:0; }
+html.intro-leaving .site-intro { opacity:0; }
+/* Avoid a second camera zoom after the larger, shared-element movement. */
+html.intro-shown .bw-hero-image { animation:none; transform:none; }
+@keyframes intro-appear { from { opacity:0; } to { opacity:1; } }
+@keyframes intro-tile { 0%,65%,100% { opacity:1; } 32% { opacity:.25; } }
+@keyframes intro-safety { to { visibility:hidden; } }
+.focus-pointer { position:fixed; top:0; left:0; z-index:250; width:0; height:0; pointer-events:none; opacity:0; transition:opacity 120ms ease-out; }
+.focus-pointer.is-visible { opacity:1; }
+.focus-pointer-ring { position:absolute; width:24px; height:24px; top:0; left:0; border:1px solid var(--forest); box-shadow:0 0 0 1px #ffffffb3; border-radius:2px; transform:translate(-50%,-50%); transition:width 180ms ease-out,height 180ms ease-out,background-color 180ms ease-out,border-color 180ms ease-out; }
+.focus-pointer.is-action .focus-pointer-ring { width:36px; height:36px; border-color:var(--forest); background:#c5c7ca40; }
+.focus-pointer.has-label .focus-pointer-ring { width:80px; height:80px; background:var(--forest); border-color:#ffffff99; }
+.focus-pointer-label { position:absolute; top:0; left:0; transform:translate(-50%,-50%); color:white; font-size:12px; font-weight:500; line-height:1; white-space:nowrap; opacity:0; transition:opacity 120ms ease-out; }
+.focus-pointer.has-label .focus-pointer-label { top:14px; opacity:1; }
+.focus-pointer.is-pressed .focus-pointer-ring { width:20px; height:20px; }
+.focus-pointer.is-pressed .focus-pointer-label { opacity:0; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ html.cursor-enabled,html.cursor-enabled a,html.cursor-enabled button,html.cursor-enabled summary,html.cursor-enabled [role=button],html.cursor-enabled label[for] { cursor:url('cursor-square-v22.svg') 8 8,auto; }
+ html.cursor-enabled input:not([type=checkbox]):not([type=radio]),html.cursor-enabled textarea,html.cursor-enabled [contenteditable=true] { cursor:text; }
+ html.cursor-enabled select { cursor:default; }
+ html.cursor-enabled :disabled,html.cursor-enabled [aria-disabled=true] { cursor:not-allowed; }
+ html.cursor-enabled dialog,html.cursor-enabled dialog *,html.cursor-enabled iframe { cursor:revert; }
+}
+@media(max-width:600px) {
+ .intro-stage { gap:32px; }
+ .intro-caption { font-size:10px; }
+}
+@media(max-height:520px) {
+ .intro-brand { width:200px; }
+ .intro-stage { gap:20px; }
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active) { html.intro-active .site-intro,.focus-pointer { display:none!important; } }
+@media print { .site-intro,.focus-pointer { display:none!important; } }

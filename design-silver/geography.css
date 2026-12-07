@@ -1,0 +1,198 @@
+/* Focus House map layout and focus markers; dotted camera layers follow below. */
+.geo-eyebrow { font-size:.875rem; line-height:1.5; color:var(--muted); }
+.geo-preview { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr); border:1px solid var(--line); background:var(--surface); border-radius:20px; overflow:hidden; }
+.geo-preview-copy { display:flex; flex-direction:column; align-items:start; justify-content:center; padding:40px; }
+.geo-preview-copy h2 { font-size:clamp(28px,3vw,44px); margin-top:24px; }
+.geo-preview-copy>p:not(.geo-eyebrow) { margin-top:20px; color:var(--muted); max-width:36ch; }
+.geo-preview-copy .btn { margin-top:28px; }
+.geo-preview-visual { border-left:1px solid var(--line); background:#ececec; min-width:0; }
+.geo-canvas { position:relative; isolation:isolate; color:var(--forest); background:#ececec; }
+.geo-canvas-heading { position:absolute; z-index:2; top:24px; left:24px; right:24px; display:flex; justify-content:space-between; align-items:start; gap:24px; pointer-events:none; font-size:.8125rem; }
+.geo-north { display:grid; justify-items:center; font-size:.75rem; line-height:1.1; }
+.geo-north>span { font-size:28px; line-height:1.2; }
+.geo-stage { position:relative; width:100%; aspect-ratio:1000/734; overflow:hidden; }
+.geo-base { display:block; width:100%; height:100%; max-width:none; object-fit:fill; }
+.geo-region { position:absolute; top:var(--region-y); left:var(--region-x); width:0; height:0; }
+.geo-focus-area { position:absolute; width:100px; height:100px; left:-50px; top:-50px; border:1px solid #75757580; border-radius:50%; background:#75757512; pointer-events:none; transition:background-color 180ms ease-out,border-color 180ms ease-out; }
+.geo-region[data-geo-region=moscow] .geo-focus-area { width:140px; height:140px; left:-70px; top:-70px; }
+.geo-marker { display:flex; align-items:center; gap:12px; position:absolute; left:-22px; top:-22px; padding:0; min-height:44px; width:max-content; max-width:220px; border:0; background:transparent; color:var(--forest); text-decoration:none; text-align:left; font:inherit; }
+.geo-marker-symbol { width:44px; height:44px; flex:0 0 44px; position:relative; display:grid; place-items:center; }
+.geo-marker-symbol:before { content:''; position:absolute; inset:6px; background:linear-gradient(var(--forest),var(--forest)) top left/9px 1.5px no-repeat,linear-gradient(var(--forest),var(--forest)) top left/1.5px 9px no-repeat,linear-gradient(var(--forest),var(--forest)) top right/9px 1.5px no-repeat,linear-gradient(var(--forest),var(--forest)) top right/1.5px 9px no-repeat,linear-gradient(var(--forest),var(--forest)) bottom left/9px 1.5px no-repeat,linear-gradient(var(--forest),var(--forest)) bottom left/1.5px 9px no-repeat,linear-gradient(var(--forest),var(--forest)) bottom right/9px 1.5px no-repeat,linear-gradient(var(--forest),var(--forest)) bottom right/1.5px 9px no-repeat; }
+.geo-marker-symbol>span { width:10px; height:10px; background:var(--forest); border:2px solid white; box-shadow:0 0 0 1px var(--forest); }
+.geo-marker-label { display:block; padding:7px 10px; background:#ffffffec; border:1px solid #ffffff; border-radius:6px; font-size:.875rem; line-height:1.35; box-shadow:0 3px 14px #19191908; }
+.geo-marker:focus-visible { outline-offset:6px; border-radius:4px; }
+.geo-marker[aria-pressed=true] .geo-marker-label { background:var(--forest); border-color:var(--forest); color:white; }
+.geo-marker[aria-pressed=true] .geo-marker-symbol>span { background:var(--yellow); }
+[data-active-region=moscow] [data-geo-region=moscow] .geo-focus-area,[data-active-region=sochi] [data-geo-region=sochi] .geo-focus-area { background:#c5c7ca24; border-color:#777777; }
+.geo-canvas-caption { position:relative; display:flex; align-items:center; gap:10px; padding:16px 24px; border-top:1px solid #c8c8c8; background:#f8f8f8; color:var(--muted); font-size:.8125rem; line-height:1.5; }
+.geo-legend-symbol { display:block; flex:0 0 8px; height:8px; background:var(--forest); }
+.geo-canvas-compact { max-width:480px; margin-inline:auto; }
+.geo-canvas-compact .geo-canvas-heading { top:20px; left:20px; right:20px; }
+.geo-canvas-compact .geo-stage { min-height:0; }
+.geo-canvas-compact .geo-focus-area { width:64px; height:64px; left:-32px; top:-32px; }
+.geo-canvas-compact .geo-region[data-geo-region=moscow] .geo-focus-area { width:88px; height:88px; left:-44px; top:-44px; }
+.geo-canvas-compact .geo-marker { gap:4px; max-width:190px; }
+.geo-canvas-compact .geo-canvas-caption { padding:14px 20px; }
+.atlas-head { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:end; gap:32px; }
+.atlas-head h1 { font-size:clamp(40px,5vw,72px); max-width:17ch; }
+.atlas-head p { margin:0; max-width:42ch; }
+.atlas-shell { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr); }
+.atlas-map { min-width:0; background:#ececec; }
+.atlas-map-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--line); background:white; }
+.atlas-map-toolbar p { font-size:.875rem; color:var(--muted); }
+.atlas-reset { padding:10px 14px; min-height:44px; border:1px solid var(--field-border); border-radius:8px; background:white; color:var(--forest); font-size:.875rem; }
+.atlas-reset[aria-pressed=true] { border-color:var(--forest); background:var(--forest); color:white; }
+.atlas-sidebar { display:flex; flex-direction:column; background:white; padding:24px; }
+.atlas-region-list { border-block:1px solid var(--line); }
+.atlas-region-option { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; padding:18px 12px; min-height:64px; border:0; background:white; text-align:left; color:var(--forest); font-size:1rem; }
+.atlas-region-option+button { border-top:1px solid var(--line); }
+.atlas-region-option[aria-pressed=true] { background:var(--surface); }
+.atlas-region-check { display:grid; place-items:center; flex:0 0 20px; width:20px; height:20px; border:1px solid var(--field-border); border-radius:50%; }
+.atlas-region-option[aria-pressed=true] .atlas-region-check { border-color:var(--forest); background:var(--yellow); }
+.atlas-region-option[aria-pressed=true] .atlas-region-check:after { content:'✓'; font-size:12px; }
+.atlas-region-details { padding-top:32px; }
+.atlas-region-details h2 { font-size:clamp(24px,2.1vw,30px); line-height:1.2; text-transform:none; margin-top:14px; }
+.atlas-region-details>p:not(.geo-eyebrow) { color:var(--muted); margin-top:16px; }
+.geo-object-note { padding-top:24px; margin-top:24px; border-top:1px solid var(--line); }
+.geo-object-note h3 { font-size:1rem; line-height:1.4; letter-spacing:0; }
+.geo-object-note p { color:var(--muted); font-size:.875rem; margin-top:10px; }
+.atlas-sidebar-actions { display:grid; gap:10px; margin-top:auto; padding-top:28px; }
+.atlas-footnote { color:var(--muted); font-size:.875rem; padding-top:20px; max-width:90ch; }
+.atlas-next { display:flex; align-items:center; justify-content:space-between; gap:32px; padding-block:48px; margin-top:40px; border-top:1px solid var(--line); }
+.atlas-next>div { min-width:0; }
+.atlas-next h2 { font-size:clamp(26px,3vw,40px); max-width:25ch; }
+.atlas-next p { color:var(--muted); margin-top:20px; max-width:62ch; }
+.atlas-next .btn { flex-shrink:0; }
+#built-map-panel .geo-preview { border:0; }
+@media(hover:hover) {
+ .atlas-region-option:hover,.atlas-reset:not([aria-pressed=true]):hover { background:var(--surface); }
+ .geo-marker:not([aria-pressed=true]):hover .geo-marker-label { border-color:var(--sage); background:white; }
+}
+@media(max-width:1100px) {
+ .geo-preview-copy { padding:32px; }
+ .geo-preview-copy h2 { font-size:32px; }
+ .atlas-shell { grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr); }
+ .atlas-sidebar { padding:24px 20px; }
+ .atlas-region-details { padding-top:24px; }
+}
+@media(max-width:800px) {
+ .geo-preview { grid-template-columns:minmax(0,1fr); }
+ .geo-preview-visual { border-left:0; border-top:1px solid var(--line); }
+ .geo-preview-copy { padding:28px 24px; }
+ .geo-canvas-compact { max-width:480px; }
+ .atlas-head { display:block; }
+ .atlas-head p { margin-top:24px; }
+ .atlas-shell { grid-template-columns:minmax(0,1fr); }
+ .atlas-sidebar { padding:24px; }
+ .atlas-region-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .atlas-region-option+button { border-top:0; border-left:1px solid var(--line); }
+ .atlas-region-option { padding:16px 12px; }
+ .atlas-region-details h2 { font-size:28px; }
+ .atlas-sidebar-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .atlas-next { display:block; padding-block:32px; }
+ .atlas-next>.btn { margin-top:24px; }
+}
+@media(max-width:480px) {
+ .geo-canvas-heading { top:16px; left:16px; right:16px; font-size:.75rem; }
+ .geo-marker { gap:2px; max-width:170px; }
+ .geo-marker-label { font-size:.8125rem; padding:6px 8px; }
+ .geo-focus-area { width:60px; height:60px; left:-30px; top:-30px; }
+ .geo-region[data-geo-region=moscow] .geo-focus-area { width:90px; height:90px; left:-45px; top:-45px; }
+ .geo-canvas-caption { padding:14px 16px; font-size:.75rem; }
+ .atlas-map-toolbar { padding:12px 16px; gap:8px; }
+ .atlas-map-toolbar p { font-size:.8125rem; }
+ .atlas-reset { font-size:.8125rem; }
+ .atlas-sidebar { padding:24px 20px; }
+ .atlas-region-list,.atlas-sidebar-actions { grid-template-columns:minmax(0,1fr); }
+ .atlas-region-option+button { border-left:0; border-top:1px solid var(--line); }
+ .geo-preview-copy h2 { font-size:30px; }
+ .geo-preview-copy .btn { margin-top:24px; }
+ .geo-canvas-compact .geo-marker { max-width:170px; gap:2px; }
+}
+@media(prefers-reduced-motion:reduce) { .geo-focus-area { transition:none; } }
+@media print {
+ .atlas-shell { display:block; }
+ .atlas-map,.atlas-sidebar { break-inside:avoid; }
+ .atlas-map-toolbar,.atlas-region-list,.atlas-sidebar-actions,.atlas-next>.btn { display:none; }
+ .geo-preview { break-inside:avoid; }
+}
+
+/* Version 11: country → region camera, with a denser dot layer at detail scale. */
+.geo-preview-visual,.atlas-map,.geo-canvas { background:var(--surface); }
+.geo-canvas-heading { position:relative; inset:auto; min-height:68px; padding:12px 24px; align-items:center; background:white; border-bottom:1px solid var(--line); font-size:.875rem; pointer-events:auto; }
+.geo-canvas-compact .geo-canvas-heading { inset:auto; }
+.geo-canvas-heading>[data-map-level-label] { font-weight:500; }
+.geo-overview-hint { color:var(--muted); font-size:.8125rem; }
+.geo-map-back { min-height:44px; padding:10px 12px; font-size:.875rem; border:1px solid var(--field-border); border-radius:8px; background:white; color:var(--forest); }
+.geo-stage { aspect-ratio:1200/720; background:var(--surface); }
+.geo-dot-world,.geo-dot-detail { position:absolute; inset:0; transform-origin:0 0; pointer-events:none; }
+.geo-dot-world { opacity:1; transform:translate(0%,0%) scale(1); transition:transform 850ms cubic-bezier(.2,.7,.15,1),opacity 400ms ease-out 150ms; }
+.geo-dot-image { width:100%; height:100%; max-width:none; object-fit:fill; }
+.geo-dot-detail { opacity:0; transition:opacity 450ms ease-out; }
+.geo-canvas:not([data-map-level=all]) .geo-dot-world { opacity:0; }
+[data-ready-region=moscow] [data-detail-region=moscow],[data-ready-region=sochi] [data-detail-region=sochi] { opacity:1; transition-delay:220ms; }
+.geo-overview-controls { position:absolute; inset:0; }
+.geo-marker { z-index:2; }
+.geo-marker-label { box-shadow:none; border-color:var(--line); background:#ffffffec; }
+.geo-marker-symbol>span { background:var(--yellow); border-color:var(--forest); box-shadow:0 0 0 4px #c5c7ca24; }
+.geo-detail-city { position:absolute; display:flex; align-items:center; gap:8px; transform:translate(-3px,-50%); pointer-events:none; opacity:0; transition:opacity 300ms ease-out; }
+.geo-detail-city>span:last-child { padding:5px 8px; background:#fffffff0; border-radius:4px; font-size:.8125rem; color:var(--muted); }
+.geo-city-dot { display:block; width:6px; height:6px; background:var(--muted); border-radius:50%; }
+[data-ready-region=moscow] .geo-detail-city,[data-ready-region=sochi] .geo-detail-city { opacity:1; transition-delay:350ms; }
+.geo-house-layer { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 250ms ease-out; }
+[data-ready-region=moscow] .geo-house-layer,[data-ready-region=sochi] .geo-house-layer { opacity:1; transition-delay:300ms; }
+.geo-house-location { position:absolute; left:var(--region-x); top:var(--region-y); pointer-events:auto; }
+.geo-house-pin { position:absolute; left:-22px; top:-22px; display:grid; place-items:center; width:44px; height:44px; min-height:44px; border:0; border-radius:50%; background:var(--yellow); color:var(--forest); box-shadow:0 0 0 5px #ffffffcc,0 6px 18px #1919191a; text-decoration:none; }
+.geo-house-pin>svg { width:23px; height:23px; }
+.geo-house-pin[aria-pressed=true] { color:white; background:var(--forest); }
+.geo-object-list { display:grid; gap:8px; margin-top:24px; }
+.geo-object-list button { min-height:48px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--forest); font-size:.9375rem; text-align:left; }
+.geo-object-list button[aria-pressed=true] { background:var(--surface); border-color:var(--forest); }
+.atlas-object-card { margin-top:24px; padding-top:24px; border-top:1px solid var(--line); }
+.atlas-object-card img { width:100%; aspect-ratio:1.45; border-radius:10px; }
+.atlas-object-card h3 { font-size:1.25rem; line-height:1.35; margin-top:18px; }
+.atlas-object-card p { color:var(--muted); font-size:.875rem; margin-top:10px; }
+.atlas-object-card .text-link { margin-top:14px; }
+.geo-map-error { position:absolute; inset:auto 20px 20px; padding:16px; border:1px solid var(--line); background:white; border-radius:10px; font-size:.875rem; color:var(--forest); }
+.geo-canvas-caption { background:white; border-color:var(--line); }
+.geo-canvas-compact { max-width:none; }
+.geo-canvas-compact .geo-canvas-heading { padding:12px 20px; }
+.geo-preview { grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); }
+.atlas-shell { grid-template-columns:minmax(0,2fr) minmax(300px,1fr); }
+.atlas-region-details { padding-top:24px; }
+.geo-object-note { font-size:.875rem; color:var(--muted); }
+.geo-canvas.is-map-instant .geo-dot-world,.geo-canvas.is-map-instant .geo-dot-detail,.geo-canvas.is-map-instant .geo-detail-city { transition:none; }
+@media(hover:hover) { .geo-map-back:hover,.geo-object-list button:hover { background:var(--surface); } .geo-house-pin:hover { box-shadow:0 0 0 7px #ffffffdc,0 6px 18px #19191920; } }
+@media(max-width:1100px) {
+ .atlas-shell { grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr); }
+ .geo-canvas-heading { padding:12px 20px; }
+}
+@media(max-width:800px) {
+ .geo-preview,.atlas-shell { grid-template-columns:minmax(0,1fr); }
+ .geo-canvas-compact { max-width:none; }
+ .geo-stage { aspect-ratio:1200/720; }
+}
+@media(max-width:600px) {
+ .geo-canvas-heading { padding:12px 16px; min-height:68px; gap:8px; font-size:.8125rem; }
+ .geo-canvas-compact .geo-canvas-heading { padding:12px 16px; }
+ .geo-overview-hint { font-size:.75rem; }
+ .geo-map-back { font-size:.8125rem; }
+ .geo-marker-label { font-size:.875rem; max-width:125px; }
+ .geo-region[data-geo-region=moscow] .geo-marker { top:-58px; }
+ .geo-region[data-geo-region=sochi] .geo-marker { top:8px; }
+ .geo-region:before { content:''; position:absolute; left:0; width:1px; background:var(--sage); pointer-events:none; }
+ .geo-region[data-geo-region=moscow]:before { height:36px; top:-36px; }
+ .geo-region[data-geo-region=sochi]:before { height:30px; top:0; }
+ .geo-region:after { content:''; width:5px; height:5px; position:absolute; left:-2px; top:-2px; border-radius:50%; background:var(--forest); pointer-events:none; }
+ .geo-canvas-compact .geo-marker { max-width:170px; }
+ .geo-detail-city>span:last-child { font-size:.75rem; }
+ .geo-house-pin { box-shadow:0 0 0 3px #ffffffcc; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .geo-dot-world,.geo-dot-detail,.geo-detail-city,.geo-house-layer { transition:none!important; }
+}
+@media print {
+ .geo-map-back,.geo-overview-hint { display:none; }
+ .geo-dot-world,.geo-dot-detail,.geo-detail-city { transition:none!important; }
+ .geo-canvas-heading { min-height:0; }
+}

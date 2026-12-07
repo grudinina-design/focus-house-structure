@@ -1,0 +1,69 @@
+/* Isolated silver palette study. Geometry, type and animation come from v25. */
+:root {
+  --color-text-primary:#191919;
+  --color-text-secondary:#595959;
+  --color-bg-page:#ffffff;
+  --color-bg-subtle:#f4f4f4;
+  --color-border:#d8d8d8;
+  --color-accent-solid:#c5c7ca;
+  --color-accent-edge:#a6a8ab;
+  --color-on-accent:#191919;
+  --color-focus:#757575;
+  --color-metal-highlight:#f5f5f6;
+  --color-metal-shadow:#b7b9bc;
+  --color-accent-gradient:linear-gradient(120deg,#c1c3c6 0%,#e0e1e3 32%,#f5f5f6 51%,#d0d2d5 73%,#b7b9bc 100%);
+  --forest:var(--color-text-primary);
+  --ink:#121212;
+  --white:var(--color-bg-page);
+  --surface:var(--color-bg-subtle);
+  --muted:var(--color-text-secondary);
+  --line:var(--color-border);
+  --yellow:var(--color-accent-solid);
+  --sage:var(--color-focus);
+  --heading-tone:rgb(25 25 25 / .64);
+}
+
+/* A fine satin finish, with dark labels at every point of the gradient. */
+.btn:not(.secondary):not(.dark):not(.white):not(.bw-glass):not(.bw-card-btn) {
+  color:var(--color-on-accent);
+  background:var(--color-accent-gradient);
+  border-color:var(--color-accent-edge);
+  box-shadow:inset 0 1px 0 #ffffffc7,0 1px 2px #0000000a;
+}
+.btn.dark { background:var(--color-text-primary); color:var(--color-bg-page); }
+.btn.dark:hover { background:#333333; }
+.btn.secondary { background:transparent; color:inherit; border-color:#999999; box-shadow:none; }
+.btn.bw-glass { color:white; background:#ffffff0d; border-color:#ffffff94; box-shadow:none; }
+.btn.white,.btn.bw-card-btn { background:var(--color-bg-page); color:var(--color-text-primary); }
+.btn:focus-visible { outline:3px solid var(--color-focus); outline-offset:4px; }
+
+.brand-logo,.intro-logo,.guide-brand-preview img { filter:grayscale(1); }
+.geo-dot-image,.geo-base { filter:grayscale(1); }
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
+  .glass-panel,body[data-page=home] .header:not(.is-scrolled) .header-actions {
+    backdrop-filter:blur(24px) saturate(0);
+    -webkit-backdrop-filter:blur(24px) saturate(0);
+  }
+}
+.intro-tile:after { background:var(--color-accent-gradient); }
+.intro-view { background:var(--color-accent-gradient); }
+.read-progress { background:linear-gradient(90deg,#777777,#d7d9dc,#909295); }
+.focus-pointer.is-action .focus-pointer-ring { background:#c5c7ca40; }
+.geo-marker-symbol>span,.geo-house-pin:not([aria-pressed=true]),.atlas-region-option[aria-pressed=true] .atlas-region-check {
+  background:var(--color-accent-gradient);
+  border:1px solid var(--color-text-primary);
+}
+.geo-house-pin[aria-pressed=true] { color:white; background:var(--color-text-primary); }
+.choice[aria-pressed=true],.tabs button[aria-pressed=true] { color:white; background:var(--color-text-primary); }
+.swatch:nth-child(2)>div { background:var(--color-accent-gradient)!important; }
+.palette-compare { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--color-text-secondary); }
+.palette-compare:before { content:''; width:8px; height:8px; border:1px solid #777777; background:var(--color-accent-gradient); }
+@media(hover:hover) {
+  .btn:not(.secondary):not(.dark):not(.white):not(.bw-glass):not(.bw-card-btn):hover {
+    background:linear-gradient(120deg,#d0d2d5,#f5f5f6 45%,#c5c7ca);
+    border-color:#858585;
+  }
+}
+@media(forced-colors:active) {
+  .btn,.geo-house-pin,.geo-marker-symbol>span { background:ButtonFace!important; color:ButtonText!important; border:1px solid ButtonText; box-shadow:none; }
+}
