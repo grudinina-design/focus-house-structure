@@ -4,14 +4,14 @@
   if (!nav) return;
   const current = document.documentElement.dataset.palette;
   const links = [
-    ['cobalt','Кобальт','design-cobalt'],
+    ['mono','Чёрно-белый','design-mono'],
     ['terracotta','Терракота','design-terracotta'],
     ['lime','Лайм','design-lime'],
     ['silver','Серебро','design-silver'],
     ['brand','Фирменная','design-motion']
   ].map(([id,label,dir]) => {
     const a = document.createElement('a');
-    a.href = new URL('../'+dir+'/?v=28', document.baseURI).href;
+    a.href = new URL('../'+dir+'/?v=29', document.baseURI).href;
     a.textContent = label;
     a.setAttribute('data-palette-link', '');
     if (id === current) a.setAttribute('aria-current', 'page');

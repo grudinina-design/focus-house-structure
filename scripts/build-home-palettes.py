@@ -5,7 +5,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / 'design-motion/index.html').read_text()
 for palette, title in [('sage', 'Шалфей'), ('stone', 'Камень'),
-                       ('cobalt', 'Кобальт'), ('terracotta', 'Терракота'), ('lime', 'Лайм')]:
+                       ('mono', 'Чёрно-белый'), ('terracotta', 'Терракота'), ('lime', 'Лайм')]:
     dest = ROOT / f'design-{palette}'
     dest.mkdir(exist_ok=True)
     text = source.replace('<html lang="ru">', f'<html lang="ru" data-palette="{palette}">')
@@ -18,7 +18,11 @@ for palette, title in [('sage', 'Шалфей'), ('stone', 'Камень'),
     text = re.sub(r'href="([\w-]+\.css)(?:\?[^\"]*)?"',
                   r'href="../design-silver/\1?v=27"', text)
     text = text.replace('</head>', '<link rel="stylesheet" href="../design-palettes/palettes.css?v=27"><script src="../design-palettes/palette.js?v=27" defer></script></head>')
-    if palette in ('cobalt', 'terracotta', 'lime'):
-        text = text.replace('</head>', '<link rel="stylesheet" href="../design-palettes/bright.css?v=28"><script src="../design-palettes/bright.js?v=28" defer></script></head>')
+    if palette in ('mono', 'terracotta', 'lime'):
+        text = text.replace('</head>', '<link rel="stylesheet" href="../design-palettes/bright.css?v=29"><script src="../design-palettes/bright.js?v=29" defer></script></head>')
     (dest / 'index.html').write_text(text)
     print(f'Built design-{palette}/index.html')
+
+# Keep old shared cobalt links usable after its replacement in the comparison.
+(ROOT / 'design-cobalt/index.html').write_text('''<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url=../design-mono/?v=29"><title>Чёрно-белая версия — Focus House</title></head><body><a href="../design-mono/?v=29">Открыть чёрно-белую версию</a></body></html>''')

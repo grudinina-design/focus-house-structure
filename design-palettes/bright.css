@@ -1,21 +1,39 @@
 /* Brighter accent studies. Companion values calculated in OKLCH with @csstools/color-helpers. */
-:root[data-palette=cobalt] {
-  --color-bg-page:#fafaf8;
+:root[data-palette=mono] {
+  --color-bg-page:#ffffff;
   --color-bg-raised:#ffffff;
-  --color-bg-subtle:#f1f1ee;
-  --color-text-primary:#191b1a;
-  --color-text-secondary:#595d5a;
-  --color-accent-solid:#315bee;
-  --color-accent-hover:#274cd3;
-  --color-accent-soft:#ecf2ff;
+  --color-bg-subtle:#f3f3f3;
+  --color-text-primary:#171717;
+  --color-text-secondary:#5c5c5c;
+  --color-accent-solid:#171717;
+  --color-accent-hover:#343434;
+  --color-accent-soft:#eaeaea;
   --color-on-accent:#ffffff;
-  --color-border:#d8d9d4;
-  --color-border-control:#868982;
-  --color-border-grid:#c2c5bd;
-  --color-grid-node:#8d9387;
-  --color-focus:#315bee;
-  --color-heading-secondary:rgb(25 27 26 / .66);
-  --color-glass:rgb(25 27 26 / .78);
+  --color-border:#d9d9d9;
+  --color-border-control:#858585;
+  --color-border-grid:#c2c2c2;
+  --color-grid-node:#909090;
+  --color-focus:#333333;
+  --color-heading-secondary:rgb(23 23 23 / .66);
+  --color-glass:rgb(23 23 23 / .78);
+}
+html[data-palette=mono] .geo-marker-symbol>span { box-shadow:0 0 0 4px #1717171f; }
+html[data-palette=mono] .geo-focus-area { background:#17171712; border-color:#999999; }
+/* White primary actions remain distinct on the photograph and dark glass. */
+html[data-palette=mono] :is(.header:not(.is-scrolled),.bw-hero) .btn:not(.dark):not(.secondary):not(.white):not(.bw-glass):not(.bw-card-btn) {
+  color:#171717; background:#ffffff; border-color:#ffffff;
+}
+@media(hover:hover) {
+  html[data-palette=mono] :is(.header:not(.is-scrolled),.bw-hero) .btn:not(.dark):not(.secondary):not(.white):not(.bw-glass):not(.bw-card-btn):hover {
+    color:#171717; background:#eaeaea; border-color:#eaeaea;
+  }
+}
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
+  html[data-palette=mono] .glass-panel,
+  html[data-palette=mono] body[data-page=home] .header:not(.is-scrolled) .header-actions {
+    backdrop-filter:blur(24px) saturate(0);
+    -webkit-backdrop-filter:blur(24px) saturate(0);
+  }
 }
 :root[data-palette=terracotta] {
   --color-bg-page:#fafaf8;
@@ -54,21 +72,21 @@
   --color-glass:rgb(25 27 26 / .78);
 }
 /* Primary actions share one accent; text, large surfaces and secondary actions stay neutral. */
-html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .btn.dark,
-html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .consult-panel button[type=submit] {
+html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .btn.dark,
+html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .consult-panel button[type=submit] {
   color:var(--color-on-accent); background:var(--color-accent-solid); border-color:transparent;
 }
-html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .success-mark,
-html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .geo-house-pin:not([aria-pressed=true]) { color:var(--color-on-accent); }
+html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .success-mark,
+html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .geo-house-pin:not([aria-pressed=true]) { color:var(--color-on-accent); }
 @media(hover:hover) {
-  html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .btn.dark:hover,
-  html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .consult-panel button[type=submit]:hover {
+  html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .btn.dark:hover,
+  html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .consult-panel button[type=submit]:hover {
     color:var(--color-on-accent); background:var(--color-accent-hover);
   }
-  html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .project-price a:hover { color:var(--color-on-accent); }
+  html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .project-price a:hover { color:var(--color-on-accent); }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  html[data-palette=cobalt].cursor-enabled,html[data-palette=cobalt].cursor-enabled :is(a,button,summary,[role=button],label[for]) { cursor:url('cursor-cobalt.svg') 8 8,auto; }
+  html[data-palette=mono].cursor-enabled,html[data-palette=mono].cursor-enabled :is(a,button,summary,[role=button],label[for]) { cursor:url('cursor-mono.svg') 8 8,auto; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   html[data-palette=terracotta].cursor-enabled,html[data-palette=terracotta].cursor-enabled :is(a,button,summary,[role=button],label[for]) { cursor:url('cursor-terracotta.svg') 8 8,auto; }
@@ -81,6 +99,6 @@ html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .ge
   html.cursor-enabled dialog,html.cursor-enabled dialog * { cursor:revert; }
 }
 @media(forced-colors:active) {
-  html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .btn.dark,
-  html:is([data-palette=cobalt],[data-palette=terracotta],[data-palette=lime]) .consult-panel button[type=submit] { background:ButtonFace!important; color:ButtonText!important; border:1px solid ButtonText; }
+  html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .btn.dark,
+  html:is([data-palette=mono],[data-palette=terracotta],[data-palette=lime]) .consult-panel button[type=submit] { background:ButtonFace!important; color:ButtonText!important; border:1px solid ButtonText; }
 }
