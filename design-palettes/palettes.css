@@ -77,7 +77,9 @@ body[data-page=home] .header:not(.is-scrolled) .header-actions,.glass-panel { ba
 .progress span.done { background:var(--color-text-primary); }
 .field input:not([type=checkbox]),.field textarea,.field select { background:var(--color-bg-raised); }
 .footer { background:var(--color-bg-subtle); }
+.project-cutout { background:transparent; }
 .geo-canvas,.geo-stage { background:var(--color-bg-subtle); }
+.geo-canvas-heading,.geo-canvas-caption { background:var(--color-bg-raised); }
 .geo-marker-label { color:var(--color-text-primary); background:var(--color-bg-raised); }
 .geo-marker-symbol>span { background:var(--color-accent-solid); }
 .geo-house-pin { color:var(--color-on-accent); background:var(--color-accent-solid); }
