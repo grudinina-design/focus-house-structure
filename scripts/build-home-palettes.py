@@ -1,28 +1,29 @@
-"""Build homepage-only color studies; share all existing assets/behavior."""
+"""Maintain legacy palette URLs after BYHOME adopted one monochrome site."""
 from pathlib import Path
-import re
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
-source = (ROOT / 'design-motion/index.html').read_text()
-for palette, title in [('sage', 'Шалфей'), ('stone', 'Камень'),
-                       ('mono', 'Чёрно-белый'), ('terracotta', 'Терракота'), ('lime', 'Лайм')]:
-    dest = ROOT / f'design-{palette}'
-    dest.mkdir(exist_ok=True)
-    text = source.replace('<html lang="ru">', f'<html lang="ru" data-palette="{palette}">')
-    # All normal internal pages remain in the approved design-motion version.
-    # Anchor-only and home links are kept in this study by palette.js.
-    text = text.replace('<head>', '<head><base href="../design-motion/">', 1)
-    text = text.replace('<title>', f'<title>{title} — ', 1)
-    # Neutral base styles already present in the silver study, without its
-    # metallic finish. Original scripts, photos, plans and prices are shared.
-    text = re.sub(r'href="([\w-]+\.css)(?:\?[^\"]*)?"',
-                  r'href="../design-silver/\1?v=27"', text)
-    text = text.replace('</head>', '<link rel="stylesheet" href="../design-palettes/palettes.css?v=27"><script src="../design-palettes/palette.js?v=27" defer></script></head>')
-    if palette in ('mono', 'terracotta', 'lime'):
-        text = text.replace('</head>', '<link rel="stylesheet" href="../design-palettes/bright.css?v=29"><script src="../design-palettes/bright.js?v=29" defer></script></head>')
-    (dest / 'index.html').write_text(text)
-    print(f'Built design-{palette}/index.html')
-
-# Keep old shared cobalt links usable after its replacement in the comparison.
-(ROOT / 'design-cobalt/index.html').write_text('''<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url=../design-mono/?v=29"><title>Чёрно-белая версия — Focus House</title></head><body><a href="../design-mono/?v=29">Открыть чёрно-белую версию</a></body></html>''')
+MAIN = ROOT / 'design-motion'
+OLD = ['design', 'design-motion-v2', 'design-motion-v3', 'design-motion-v4',
+       'design-silver', 'design-sage', 'design-stone', 'design-mono',
+       'design-cobalt', 'design-terracotta', 'design-lime']
+for folder in OLD:
+    dest = ROOT / folder
+    if not dest.exists():
+        continue
+    names = {p.name for p in dest.glob('*.html')}
+    if folder == 'design-mono':
+        names.update(p.name for p in MAIN.glob('*.html'))
+    for name in sorted(names):
+        target = '../design-motion/' + name
+        script = ('const next=new URL(' + json.dumps(target) + ',location.href);'
+                  'next.search=location.search;next.searchParams.set("v","30");'
+                  'next.hash=location.hash;location.replace(next);')
+        html = ('<!doctype html>\n<html lang="ru"><head><meta charset="utf-8">'
+                '<meta name="robots" content="noindex,nofollow">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<meta http-equiv="refresh" content="0; url=' + target + '?v=30">'
+                '<title>BYHOME</title><script>' + script + '</script></head><body>'
+                '<a href="' + target + '?v=30">Открыть сайт BYHOME</a></body></html>\n')
+        (dest / name).write_text(html)
+print('Legacy addresses point to the BYHOME monochrome site.')

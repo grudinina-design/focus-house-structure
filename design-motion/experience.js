@@ -5,7 +5,7 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const fine=matchMedia('(hover: hover) and (pointer: fine)');
  const contrast=matchMedia('(forced-colors: active)');
- const key='focus-intro-v22';
+ const key='byhome-intro-v30';
  const started=performance.now();
  let seen=false;
  try {seen=sessionStorage.getItem(key)==='seen';}catch{/* Storage is optional. */}
@@ -59,7 +59,7 @@
  function replay(){
   if(reduced.matches||contrast.matches)return;
   // The guide replays the actual entrance on the home page, with its real hero.
-  location.assign('index.html?v=25&intro=play');
+  location.assign('index.html?v=30&intro=play');
  }
  function ready(){
   if(introActive){

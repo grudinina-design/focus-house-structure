@@ -1,4 +1,4 @@
-/* Focus House map layout and focus markers; dotted camera layers follow below. */
+/* BYHOME map layout and focus markers; dotted camera layers follow below. */
 .geo-eyebrow { font-size:.875rem; line-height:1.5; color:var(--muted); }
 .geo-preview { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr); border:1px solid var(--line); background:var(--surface); border-radius:20px; overflow:hidden; }
 .geo-preview-copy { display:flex; flex-direction:column; align-items:start; justify-content:center; padding:40px; }

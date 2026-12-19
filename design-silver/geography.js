@@ -1,8 +1,8 @@
 'use strict';
 
 const focusGeography=Object.freeze({
- moscow:{id:'moscow',label:'Москва и область',fullLabel:'Москва и Московская область',city:'Москва',headline:'Дома в столичном регионе',text:'Москва и Московская область. Здесь появятся геопривязанные объекты Focus House.'},
- sochi:{id:'sochi',label:'Сочи',fullLabel:'Сочи',city:'Сочи',headline:'Дома на Черноморском побережье',text:'Сочи показан на схеме Краснодарского края. Здесь появятся геопривязанные объекты Focus House.'}
+ moscow:{id:'moscow',label:'Москва и область',fullLabel:'Москва и Московская область',city:'Москва',headline:'Дома в столичном регионе',text:'Москва и Московская область. Здесь появятся геопривязанные объекты BYHOME.'},
+ sochi:{id:'sochi',label:'Сочи',fullLabel:'Сочи',city:'Сочи',headline:'Дома на Черноморском побережье',text:'Сочи показан на схеме Краснодарского края. Здесь появятся геопривязанные объекты BYHOME.'}
 });
 function activeGeography(){const value=new URLSearchParams(location.search).get('region');return Object.hasOwn(focusGeography,value)?value:'all';}
 function geographyUrl(region='all',objectId=''){const p=new URLSearchParams({v:'12'});if(Object.hasOwn(focusGeography,region)){p.set('region',region);if(objectId)p.set('object',objectId);}return 'map.html?'+p.toString();}
@@ -34,7 +34,7 @@ function geographyObjectCard(object){
  return `<article class="atlas-object-card">${image?`<img src="${esc(image)}" alt="${esc(object.title)}" width="640" height="440">`:''}<h3>${esc(object.title)}</h3>${object.locationLabel?`<p>${esc(object.locationLabel)}</p>`:''}${model?`<a class="text-link" href="${houseUrl(model)}">Проект «${esc(model.series||model.title)}»</a>`:''}</article>`;
 }
 function geographyDetails(region,objectId=''){
- const r=focusGeography[region];if(!r)return '<p class="geo-eyebrow">Россия</p><h2>Выберите регион на карте</h2><p>Приблизьте Москву с областью или Сочи. После перехода вы увидите точечную карту выбранного региона.</p><p class="geo-object-note">География построенных домов Focus House: Москва, Московская область и Сочи.</p>';
+ const r=focusGeography[region];if(!r)return '<p class="geo-eyebrow">Россия</p><h2>Выберите регион на карте</h2><p>Приблизьте Москву с областью или Сочи. После перехода вы увидите точечную карту выбранного региона.</p><p class="geo-object-note">География построенных домов BYHOME: Москва, Московская область и Сочи.</p>';
  const objects=geographyObjects(region),selected=objects.find(o=>o.id===objectId);
  return `<p class="geo-eyebrow">${r.fullLabel}</p><h2>${r.headline}</h2><p>${objects.length?'Выберите отметку дома на карте или объект в списке.':r.text}</p>${objects.length?`<div class="geo-object-list" role="group" aria-label="Построенные дома в регионе">${objects.map(o=>`<button type="button" data-map-object="${esc(o.id)}" aria-pressed="${o.id===objectId}" aria-controls="atlas-details">${esc(o.title)}</button>`).join('')}</div>${selected?geographyObjectCard(selected):'<p class="geo-object-note">Нажмите на дом, чтобы открыть фотографии и перейти к его проекту.</p>'}`:'<div class="geo-object-note"><h3>Отметки домов — следующий шаг</h3><p>Добавим точки и фотографии после получения расположений объектов. Подпись города на карте служит ориентиром.</p></div>'}`;
 }

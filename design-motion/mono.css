@@ -1,0 +1,126 @@
+/* BYHOME: the selected black-and-white interface, shared by every page. */
+:root[data-palette=mono] {
+  --color-bg-page:#ffffff;
+  --color-bg-raised:#ffffff;
+  --color-bg-subtle:#f3f3f3;
+  --color-text-primary:#171717;
+  --color-text-secondary:#5c5c5c;
+  --color-accent-solid:#171717;
+  --color-accent-hover:#343434;
+  --color-accent-soft:#eaeaea;
+  --color-on-accent:#ffffff;
+  --color-border:#d9d9d9;
+  --color-border-control:#858585;
+  --color-border-grid:#c2c2c2;
+  --color-grid-node:#909090;
+  --color-focus:#333333;
+  --color-heading-secondary:rgb(23 23 23 / .66);
+  --color-glass:rgb(23 23 23 / .78);
+}
+html[data-palette=mono] .geo-marker-symbol>span { box-shadow:0 0 0 4px #1717171f; }
+html[data-palette=mono] .geo-focus-area { background:#17171712; border-color:#999999; }
+/* White primary actions remain distinct on the photograph and dark glass. */
+html[data-palette=mono] body[data-page=home] :is(.header:not(.is-scrolled),.bw-hero) .btn:not(.dark):not(.secondary):not(.white):not(.bw-glass):not(.bw-card-btn) {
+  color:#171717; background:#ffffff; border-color:#ffffff;
+}
+@media(hover:hover) {
+  html[data-palette=mono] body[data-page=home] :is(.header:not(.is-scrolled),.bw-hero) .btn:not(.dark):not(.secondary):not(.white):not(.bw-glass):not(.bw-card-btn):hover {
+    color:#171717; background:#eaeaea; border-color:#eaeaea;
+  }
+}
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
+  html[data-palette=mono] .glass-panel,
+  html[data-palette=mono] body[data-page=home] .header:not(.is-scrolled) .header-actions {
+    backdrop-filter:blur(24px) saturate(0);
+    -webkit-backdrop-filter:blur(24px) saturate(0);
+  }
+}
+:root[data-palette] {
+  --forest:var(--color-text-primary);
+  --ink:var(--color-text-primary);
+  --white:var(--color-bg-page);
+  --surface:var(--color-bg-subtle);
+  --muted:var(--color-text-secondary);
+  --line:var(--color-border);
+  --yellow:var(--color-accent-solid);
+  --sage:var(--color-focus);
+  --field-border:var(--color-border-control);
+  --grid-line:var(--color-border-grid);
+  --grid-node:var(--color-grid-node);
+  --heading-tone:var(--color-heading-secondary);
+}
+body { background:var(--color-bg-page); }
+.brand-logo,.intro-logo { filter:grayscale(1); }
+.geo-dot-image,.geo-base { filter:grayscale(1); }
+.header { background:var(--color-bg-page); }
+.header .nav { background:var(--color-bg-raised); }
+body[data-page=home] .header .brand,
+body[data-page=home] .header.is-scrolled .brand { background:var(--color-bg-raised); }
+body[data-page=home] .header:not(.is-scrolled) .header-actions,.glass-panel { background:var(--color-glass); }
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
+  body[data-page=home] .header:not(.is-scrolled) .header-actions,.glass-panel {
+    backdrop-filter:blur(24px) saturate(70%);
+    -webkit-backdrop-filter:blur(24px) saturate(70%);
+  }
+}
+.btn { color:var(--color-on-accent); background:var(--color-accent-solid); }
+.btn.dark { color:white; background:var(--color-text-primary); }
+.btn.secondary { background:transparent; color:inherit; border-color:var(--color-border-control); }
+.btn.white,.btn.bw-card-btn { color:var(--color-text-primary); background:var(--color-bg-raised); }
+.btn.bw-glass { color:white; background:transparent; border-color:#ffffff94; }
+.btn.bw-primary { color:var(--color-on-accent); background:var(--color-accent-solid); }
+.picker { background:var(--color-bg-subtle); }
+.consult-panel { background:var(--color-bg-raised); }
+.choice { background:var(--color-bg-raised); border-color:var(--color-border-control); }
+.choice[aria-pressed=true] { color:var(--color-on-accent); background:var(--color-accent-solid); border-color:var(--color-text-primary); }
+.progress span { background:var(--color-border); }
+.progress span.done { background:var(--color-text-primary); }
+.field input:not([type=checkbox]),.field textarea,.field select { background:var(--color-bg-raised); }
+.footer { background:var(--color-bg-subtle); }
+.project-cutout { background:transparent; }
+.geo-canvas,.geo-stage { background:var(--color-bg-subtle); }
+.geo-canvas-heading,.geo-canvas-caption { background:var(--color-bg-raised); }
+.geo-marker-label { color:var(--color-text-primary); background:var(--color-bg-raised); }
+.geo-marker-symbol>span { background:var(--color-accent-solid); }
+.geo-house-pin { color:var(--color-on-accent); background:var(--color-accent-solid); }
+.geo-house-pin[aria-pressed=true] { color:white; background:var(--color-text-primary); }
+.focus-pointer.is-action .focus-pointer-ring { background:var(--color-accent-soft); }
+@media(hover:hover) {
+  .btn:not(.dark):not(.secondary):not(.white):not(.bw-glass):not(.bw-card-btn):hover { background:var(--color-accent-hover); }
+  .btn.dark:hover { background:#3d3d3d; }
+  .btn.secondary:hover,.btn.white:hover,.btn.bw-card-btn:hover { background:var(--color-accent-soft); color:var(--color-text-primary); }
+  .choice:hover { background:var(--color-accent-soft); border-color:var(--color-text-primary); }
+  .choice[aria-pressed=true]:hover { color:var(--color-on-accent); background:var(--color-accent-solid); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html.cursor-enabled input:not([type=checkbox]):not([type=radio]),html.cursor-enabled textarea { cursor:text; }
+  html.cursor-enabled dialog,html.cursor-enabled dialog * { cursor:revert; }
+}
+@media(forced-colors:active) {
+  .btn,.choice,.geo-house-pin { background:ButtonFace!important; color:ButtonText!important; border:1px solid ButtonText; }
+}
+
+/* The BYHOME wordmark is wider than the previous mark. */
+.brand-logo { width:160px; height:auto; aspect-ratio:1720/447; }
+.header .brand-logo,body[data-page=home] .header .brand-logo { width:160px; }
+body[data-page=home] .header.is-scrolled .brand-logo { width:128px; }
+.footer .brand-logo { width:184px; }
+.interface-guide .guide-brand-preview>img,.interface-guide .guide-logo-plate img { width:160px; height:auto; }
+@media(max-width:600px) {
+ .header-inner { gap:8px; }
+ .header .brand-logo,body[data-page=home] .header .brand-logo { width:116px; }
+ body[data-page=home] .header .brand { padding:12px; }
+ body[data-page=home] .header.is-scrolled .brand-logo { width:104px; }
+ body[data-page=home] .header.is-scrolled .brand { padding:10px 12px; }
+ .footer .brand-logo { width:168px; }
+}
+@media(max-width:380px) {
+ .header .brand-logo,body[data-page=home] .header .brand-logo { width:104px; }
+ .header .consult-btn { padding:10px 12px; font-size:12px; }
+}
+/* New horizontal supplied renders are shown in full throughout the site. */
+.bw-project>img { aspect-ratio:16/9; object-fit:contain; }
+.project-glass { position:relative; top:auto; left:auto; grid-area:2/1; padding:16px 0 0; width:100%; max-width:none; border:0; border-radius:0; background:none; color:var(--forest); backdrop-filter:none; -webkit-backdrop-filter:none; }
+.project-glass h3 { color:var(--forest); }
+.project-cutout { grid-area:3/1; padding-top:12px; }
+.project-glass>span { display:none; }

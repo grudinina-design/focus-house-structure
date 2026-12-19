@@ -7,7 +7,7 @@
 .interface-guide .guide-brand-preview { display:flex; flex-direction:column; justify-content:space-between; align-items:start; gap:28px; min-height:200px; padding:24px; border:1px solid var(--line); border-radius:18px; }
 .interface-guide .guide-brand-preview>img { width:120px; height:auto; object-fit:contain; }
 .interface-guide .guide-brand-preview p { font-size:.875rem; }
-.interface-guide .guide-brand-photo { background:linear-gradient(#0b2a2533,#0b2a2566),url('media/editorial/project-table-v19.webp') center/cover; color:white; }
+.interface-guide .guide-brand-photo { background:linear-gradient(#19191933,#19191966),url('media/editorial/project-table-v19.webp') center/cover; color:white; }
 .interface-guide .guide-logo-plate { display:block; padding:16px 20px; border-radius:16px; background:#ffffffed; backdrop-filter:blur(16px); }
 .interface-guide .guide-logo-plate img { width:112px; height:auto; object-fit:contain; }
 .interface-guide .guide-rules { margin:24px 0 0; }
