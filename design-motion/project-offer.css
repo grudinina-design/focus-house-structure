@@ -1,0 +1,19 @@
+/* Explicit offer in the detailed project view; the approved site type scale is unchanged. */
+.house-discount { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:20px; margin-block:20px 16px; padding:20px 24px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.house-discount-number { display:block; font-size:clamp(44px,4vw,60px); line-height:1; font-weight:400; letter-spacing:-.065em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.house-discount-number>span { font-size:.65em; }
+.house-discount h2 { font-size:clamp(18px,1.4vw,21px); line-height:1.3; font-weight:500; text-transform:none; letter-spacing:-.015em; text-wrap:balance; }
+.house-discount p { margin-top:8px; font-size:.875rem; line-height:1.5; color:var(--muted); }
+.house-summary>.house-payment-note { font-size:.875rem; line-height:1.5; color:var(--muted); }
+@media(max-width:600px) {
+ .house-discount { gap:16px; padding:20px 16px; }
+ .house-discount-number { font-size:48px; }
+ .house-discount h2 { font-size:18px; }
+}
+@media(max-width:360px) {
+ .house-discount { gap:14px; padding:18px 14px; }
+ .house-discount-number { font-size:44px; }
+}
+@media(max-width:767px) {
+ .addon-help { scroll-margin-block-end:calc(112px + env(safe-area-inset-bottom)); }
+}
