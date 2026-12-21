@@ -958,3 +958,8 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 @media(min-width:768px) { .process-stage { min-height:180px; padding:24px 32px; } .process-stage .stage-index { margin-bottom:16px; } }
 /* Keep the process photograph flush with the five-stage grid. */
 .process-photo img { max-height:none; }
+/* Cash-payment offer: a readable accent in every project card. */
+.cash-offer { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
+.cash-offer>strong { display:inline-block; padding:5px 8px; border-radius:5px; background:var(--forest); color:white; font-size:.875rem; line-height:1.2; font-weight:500; letter-spacing:0; }
+.cash-offer>span { font-size:.8125rem; line-height:1.5; }
+.project-cutout .cash-offer>strong { font-size:.875rem; }
