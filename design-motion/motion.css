@@ -963,8 +963,8 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 .cash-offer>strong { display:inline-block; padding:5px 8px; border-radius:5px; background:var(--forest); color:white; font-size:.875rem; line-height:1.2; font-weight:500; letter-spacing:0; }
 .cash-offer>span { font-size:.8125rem; line-height:1.5; }
 .project-cutout .cash-offer>strong { font-size:.875rem; }
-/* Scroll-scrubbed masks: geometry drives transforms, never layout. */
-html.heading-scrub .motion-heading .heading-word { transform:translate3d(0,var(--word-y,0%),0)!important; opacity:var(--word-alpha,1)!important; transition:none!important; }
+/* Same original timing and easing, reverse the word order on exit. */
+.heading-motion .motion-heading:not(.is-revealed) .heading-word { transition-delay:var(--word-reverse-delay,0ms); }
 @media(prefers-reduced-motion:reduce) {
- html.heading-scrub .motion-heading .heading-word { transform:none!important; opacity:1!important; }
+ .heading-motion .motion-heading .heading-word { transform:none!important; opacity:1!important; transition:none!important; }
 }

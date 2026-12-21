@@ -24,27 +24,24 @@
  paint();
 })();
 
-// Word masks follow scroll position and reverse over the same reveal range.
+// Preserve the original timed word reveal; repeat and reverse at viewport boundaries.
 (() => {
  'use strict';
  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)');
- const headings=[...document.querySelectorAll('[data-heading-reveal]')];
  const root=document.documentElement;
- let frame=null,enabled=false,started=false,arrival=0;
- let entries=[];
- const clamp=n=>Math.min(1,Math.max(0,n));
+ const headings=[...document.querySelectorAll('[data-heading-reveal]')];
+ let observer,started=false;
  function revealAll(){
-  enabled=false;if(frame!==null)cancelAnimationFrame(frame);frame=null;
-  root.classList.remove('heading-motion','heading-scrub');
+  observer?.disconnect();root.classList.remove('heading-motion','heading-scrub');
   headings.forEach(h=>h.classList.add('is-revealed'));
  }
- if(reduce?.matches||!window.requestAnimationFrame){revealAll();return;}
+ if(!('IntersectionObserver' in window)){revealAll();return;}
  try {
-  entries=headings.map(heading=>{
+  headings.forEach(heading=>{
    const words=[];
    heading.querySelectorAll('.heading-lead,.heading-tone').forEach(part=>{
     const fragment=document.createDocumentFragment();
-    // Keep NBSP with the following word, preserving selectable text and spacing.
+    // NBSP remains inside the word mask, with selectable text and real spaces.
     part.textContent.split(/([ \t\r\n]+)/).forEach(token=>{
      if(!token)return;
      if(/^\s+$/.test(token)){fragment.append(document.createTextNode(token));return;}
@@ -54,46 +51,22 @@
     });
     part.replaceChildren(fragment);
    });
-   return {heading,words,last:-1};
+   words.forEach((word,index)=>{
+    word.style.setProperty('--word-delay',Math.min(index*42,630)+'ms');
+    word.style.setProperty('--word-reverse-delay',Math.min((words.length-1-index)*42,630)+'ms');
+   });
   });
-  function paint(now){
-   frame=null;if(!enabled)return;
-   const vh=window.innerHeight,initial=clamp((now-arrival)/800);
-   // Read geometry together, then write transforms without changing layout.
-   const states=entries.map(entry=>{
-    const rect=entry.heading.getBoundingClientRect();
-    const range=Math.max(100,vh*.28+Math.min(rect.height*.4,vh*.12));
-    const documentBottom=rect.bottom+Math.max(0,window.scrollY);
-    const exitRange=Math.max(56,Math.min(vh*.24,documentBottom*.8));
-    const entering=clamp((vh*.9-rect.top)/range);
-    const leaving=clamp((rect.bottom+8)/exitRange);
-    const progress=Math.min(initial,entering,leaving);
-    return {entry,progress};
+  observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    // Keep observing: exit reverses the timed animation; re-entry plays it again.
+    entry.target.classList.toggle('is-revealed',entry.isIntersecting&&entry.intersectionRatio>=.15);
    });
-   states.forEach(({entry,progress})=>{
-    if(Math.abs(entry.last-progress)<.0005)return;
-    entry.last=progress;entry.heading.classList.toggle('is-revealed',progress>=.999);
-    const stagger=Math.min(.42,(entry.words.length-1)*.045);
-    entry.words.forEach((word,index)=>{
-     const delay=entry.words.length>1?index/(entry.words.length-1)*stagger:0;
-     const value=clamp((progress-delay)/(1-stagger));
-     const eased=value*value*(3-2*value);
-     word.style.setProperty('--word-y',((1-eased)*112).toFixed(2)+'%');
-     word.style.setProperty('--word-alpha',eased.toFixed(3));
-    });
-   });
-   if(initial<1)schedule();
-  }
-  function schedule(){if(enabled&&frame===null)frame=requestAnimationFrame(paint);}
+  },{threshold:[0,.15],rootMargin:'0px 0px -5% 0px'});
   function activate(){
-   enabled=true;arrival=performance.now();entries.forEach(e=>e.last=-1);
-   root.classList.add('heading-scrub');schedule();
+   observer.disconnect();root.classList.remove('heading-scrub');root.classList.add('heading-motion');
+   headings.forEach(h=>observer.observe(h));
   }
-  function start(){if(started)return;started=true;if(reduce?.matches){revealAll();return;}activate();}
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  window.addEventListener('pageshow',schedule);
-  document.fonts?.ready.then(schedule);
+  function start(){if(started)return;started=true;if(reduce?.matches)revealAll();else activate();}
   reduce?.addEventListener?.('change',e=>{if(e.matches)revealAll();else if(started)activate();});
   if(root.classList.contains('intro-active')&&!root.classList.contains('intro-leaving')){
    document.addEventListener('focus:intro-reveal',start,{once:true});
