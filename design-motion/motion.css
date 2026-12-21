@@ -968,3 +968,7 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 @media(prefers-reduced-motion:reduce) {
  .heading-motion .motion-heading .heading-word { transform:none!important; opacity:1!important; transition:none!important; }
 }
+
+/* No empty overline gap; retain the keyboard-link contrast fix without font changes. */
+.specification-title h3 { margin-top:0; }
+.skip { background:var(--forest); color:var(--white); }
