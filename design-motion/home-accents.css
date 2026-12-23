@@ -142,3 +142,7 @@ body[data-page=home] .bw-hero { grid-template-columns:minmax(0,1fr); grid-templa
 /* Keep bound Russian words within narrow Montserrat headings. */
 .guarantee-copy { min-width:0; }
 @media(max-width:360px) { .guarantee-copy h2 { font-size:1.5rem; } }
+
+/* Separate the percentage sign from Montserrat numerals. */
+.cash-band-number { letter-spacing:-.035em; }
+.cash-band-number>span { display:inline-block; margin-inline-start:.12em; letter-spacing:0; }

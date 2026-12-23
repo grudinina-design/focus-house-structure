@@ -17,3 +17,7 @@
 @media(max-width:767px) {
  .addon-help { scroll-margin-block-end:calc(112px + env(safe-area-inset-bottom)); }
 }
+
+/* Separate the percentage sign from Montserrat numerals. */
+.house-discount-number { letter-spacing:-.035em; }
+.house-discount-number>span { display:inline-block; margin-inline-start:.12em; letter-spacing:0; }
