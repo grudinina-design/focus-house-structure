@@ -972,3 +972,6 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 /* No empty overline gap; retain the keyboard-link contrast fix without font changes. */
 .specification-title h3 { margin-top:0; }
 .skip { background:var(--forest); color:var(--white); }
+
+/* v41: approved editorial photo series */
+.kit-finish-photo { display:block; width:min(100%,720px); height:auto; aspect-ratio:1672/941; border-radius:24px; margin:0 0 32px; }
