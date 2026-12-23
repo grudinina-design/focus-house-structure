@@ -973,5 +973,16 @@ body[data-page=company] #company-objects .live-built-grid .case-label p { margin
 .specification-title h3 { margin-top:0; }
 .skip { background:var(--forest); color:var(--white); }
 
-/* v41: approved editorial photo series */
-.kit-finish-photo { display:block; width:min(100%,720px); height:auto; aspect-ratio:1672/941; border-radius:24px; margin:0 0 32px; }
+
+/* Montserrat has wider letterforms: preserve whole words in compact layouts. */
+@media (min-width:601px) and (max-width:900px) {
+ .project-info h3 { font-size:1.2rem; }
+}
+@media (max-width:360px) {
+ .faq h2,.consult-panel h2 { font-size:1.5rem; }
+ .page-head h1 { font-size:1.5625rem; }
+ .footer-top { grid-template-columns:minmax(0,1fr); }
+ .footer-top>div { min-width:0; }
+}
+
+@media (min-width:901px) and (max-width:1100px) { .faq h2 { font-size:1.75rem; } }

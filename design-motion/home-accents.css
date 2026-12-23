@@ -138,3 +138,7 @@ body[data-page=home] .bw-hero { grid-template-columns:minmax(0,1fr); grid-templa
  .cash-band-copy h2 { font-size:24px; }
  .cash-band>.text-link { grid-column:1; }
 }
+
+/* Keep bound Russian words within narrow Montserrat headings. */
+.guarantee-copy { min-width:0; }
+@media(max-width:360px) { .guarantee-copy h2 { font-size:1.5rem; } }
