@@ -65,6 +65,3 @@
 - media/built-standard.webp: https://focus-grp.plweb.site/wp-content/uploads/2025/11/photo_2025-11-07_12-30-00-768x1024.webp
 - media/frame.webp: https://focus-grp.plweb.site/wp-content/uploads/2025/10/obbvyazka-scaled.webp
 - media/interior.webp: https://focus-grp.plweb.site/wp-content/uploads/2025/10/howcalc-middle-pc-1.webp
-
-## v40 — восстановление обложки «Пространство 8,5×11»
-Исправлена потерянная при v18 часть стены над левой террасой по исходным фотографиям «пространство 8,5х11 2.jpg», «пространство 8,5х11 1.jpg» и «пространство 8,5х11.jpg» с публичного Диска 81U9zpVmPC0_0A. Редактирование imagegen; новые wide/cover/thumb-v40. Старые файлы сохранены. Обложка и второй кадр общей галереи используют исправленную версию.
