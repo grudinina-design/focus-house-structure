@@ -87,23 +87,16 @@
 
  function initPointer(){
   const pointer=document.createElement('div');pointer.className='focus-pointer';pointer.setAttribute('aria-hidden','true');
-  pointer.innerHTML='<span class="focus-pointer-ring"></span><span class="focus-pointer-label"></span>';
+  pointer.innerHTML='<span class="focus-pointer-ring"></span>';
   document.body.append(pointer);
-  const label=pointer.querySelector('.focus-pointer-label');
   let enabled=false,visible=false,raf=0,x=0,y=0,px=0,py=0,lastTarget=null;
-  const interactive='a,button,summary,[role="button"],label[for],input[type="checkbox"],input[type="radio"]';
   function hide(){visible=false;pointer.classList.remove('is-visible','is-pressed');cancelAnimationFrame(raf);raf=0;}
   function updateCapability(){enabled=fine.matches&&!reduced.matches&&!contrast.matches;root.classList.toggle('cursor-enabled',enabled);if(!enabled)hide();}
   function targetState(target){
    lastTarget=target;
    if(target.closest('dialog[open],iframe,input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"],:disabled,[aria-disabled="true"]')){hide();return false;}
-   const photo=target.closest('.case-image,[data-image],#expand-house,#expand-plan');
-   const project=target.closest('.bw-project,.project-img');
-   const action=target.closest(interactive);
-   const carousel=!action&&target.closest('[data-showcase] .bw-projects');
-   const text=photo?'Смотреть':project?'Проект':carousel?'Листать':'';
-   label.textContent=text;pointer.classList.toggle('has-label',!!text);
-   pointer.classList.toggle('is-action',!!action||!!project);
+   const photo=target.closest('.case-image,[data-image],#expand-house,#expand-plan,.project-img') || (target.matches('img')&&target.closest('.bw-project'));
+   if(!photo){hide();return false;}
    return true;
   }
   function paint(){

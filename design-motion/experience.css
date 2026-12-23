@@ -18,20 +18,9 @@ html.intro-shown .bw-hero-image { animation:none; transform:none; }
 @keyframes intro-safety { to { visibility:hidden; } }
 .focus-pointer { position:fixed; top:0; left:0; z-index:250; width:0; height:0; pointer-events:none; opacity:0; transition:opacity 120ms ease-out; }
 .focus-pointer.is-visible { opacity:1; }
-.focus-pointer-ring { position:absolute; width:24px; height:24px; top:0; left:0; border:1px solid var(--forest); box-shadow:0 0 0 1px #ffffffb3; border-radius:2px; transform:translate(-50%,-50%); transition:width 180ms ease-out,height 180ms ease-out,background-color 180ms ease-out,border-color 180ms ease-out; }
-.focus-pointer.is-action .focus-pointer-ring { width:36px; height:36px; border-color:var(--forest); background:#c5c7ca40; }
-.focus-pointer.has-label .focus-pointer-ring { width:80px; height:80px; background:var(--forest); border-color:#ffffff99; }
-.focus-pointer-label { position:absolute; top:0; left:0; transform:translate(-50%,-50%); color:white; font-size:12px; font-weight:500; line-height:1; white-space:nowrap; opacity:0; transition:opacity 120ms ease-out; }
-.focus-pointer.has-label .focus-pointer-label { top:14px; opacity:1; }
-.focus-pointer.is-pressed .focus-pointer-ring { width:20px; height:20px; }
-.focus-pointer.is-pressed .focus-pointer-label { opacity:0; }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
- html.cursor-enabled,html.cursor-enabled a,html.cursor-enabled button,html.cursor-enabled summary,html.cursor-enabled [role=button],html.cursor-enabled label[for] { cursor:url('cursor-square-v30.svg') 8 8,auto; }
- html.cursor-enabled input:not([type=checkbox]):not([type=radio]),html.cursor-enabled textarea,html.cursor-enabled [contenteditable=true] { cursor:text; }
- html.cursor-enabled select { cursor:default; }
- html.cursor-enabled :disabled,html.cursor-enabled [aria-disabled=true] { cursor:not-allowed; }
- html.cursor-enabled dialog,html.cursor-enabled dialog *,html.cursor-enabled iframe { cursor:revert; }
-}
+/* A small transparent photo marker, offset from the native pointer. */
+.focus-pointer-ring { position:absolute; width:18px; height:18px; top:20px; left:20px; border:1px solid #191919; box-shadow:0 0 0 1px #ffffffcc; border-radius:2px; background:transparent; }
+.focus-pointer.is-pressed .focus-pointer-ring { border-color:#737373; }
 @media(max-width:600px) {
  .intro-stage { gap:32px; }
  .intro-caption { font-size:10px; }
