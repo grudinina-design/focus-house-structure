@@ -18,9 +18,13 @@ html.intro-shown .bw-hero-image { animation:none; transform:none; }
 @keyframes intro-safety { to { visibility:hidden; } }
 .focus-pointer { position:fixed; top:0; left:0; z-index:250; width:0; height:0; pointer-events:none; opacity:0; transition:opacity 120ms ease-out; }
 .focus-pointer.is-visible { opacity:1; }
-/* A small transparent photo marker, offset from the native pointer. */
-.focus-pointer-ring { position:absolute; width:18px; height:18px; top:20px; left:20px; border:1px solid #191919; box-shadow:0 0 0 1px #ffffffcc; border-radius:2px; background:transparent; }
-.focus-pointer.is-pressed .focus-pointer-ring { border-color:#737373; }
+/* Compact arrow-to-circle cursor, with native fallback until the first mouse move. */
+.focus-pointer-shape { position:absolute; top:0; left:0; display:block; width:24px; height:28px; overflow:visible; }
+.focus-pointer-shape path { transition:opacity 100ms ease-out; }
+.focus-pointer.is-pressed path { opacity:.75; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ html.cursor-active,html.cursor-active body,html.cursor-active body * { cursor:none!important; }
+}
 @media(max-width:600px) {
  .intro-stage { gap:32px; }
  .intro-caption { font-size:10px; }

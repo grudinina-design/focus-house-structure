@@ -87,43 +87,61 @@
 
  function initPointer(){
   const pointer=document.createElement('div');pointer.className='focus-pointer';pointer.setAttribute('aria-hidden','true');
-  pointer.innerHTML='<span class="focus-pointer-ring"></span>';
+  pointer.innerHTML='<svg class="focus-pointer-shape" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path fill="#191919" stroke="#f7f7f5" stroke-width="1.7" stroke-linejoin="round"/></svg>';
   document.body.append(pointer);
-  let enabled=false,visible=false,raf=0,x=0,y=0,px=0,py=0,lastTarget=null;
-  function hide(){visible=false;pointer.classList.remove('is-visible','is-pressed');cancelAnimationFrame(raf);raf=0;}
+  const path=pointer.querySelector('path'),shape=pointer.querySelector('svg');
+  // Matching cubic segments let the arrow become a circle without crossfading.
+  const arrow=[12,3,15.07,10,18.13,17,21.2,24,18.13,22.33,15.07,20.67,12,19,8.93,20.67,5.87,22.33,2.8,24,5.87,17,8.93,10,12,3];
+  const circle=[12,5,15.866,5,19,8.134,19,12,19,15.866,15.866,19,12,19,8.134,19,5,15.866,5,12,5,8.134,8.134,5,12,5];
+  let enabled=false,visible=false,raf=0,x=0,y=0,amount=0,velocity=0,goal=0,lastTime=0,lastTarget=null;
+  const actions='a[href],button,summary,[role="button"],label[for],input[type="checkbox"],input[type="radio"]';
+  function draw(){
+   const n=arrow.map((v,i)=>(v+(circle[i]-v)*amount).toFixed(3));
+   path.setAttribute('d',`M${n[0]} ${n[1]} C${n.slice(2,8).join(' ')} C${n.slice(8,14).join(' ')} C${n.slice(14,20).join(' ')} C${n.slice(20,26).join(' ')} Z`);
+   shape.style.transform=`translate(-12px,${-(3+9*amount)}px)`;
+   pointer.dataset.shape=goal?'circle':'arrow';
+  }
+  function hide(){visible=false;pointer.classList.remove('is-visible','is-pressed');root.classList.remove('cursor-active');cancelAnimationFrame(raf);raf=0;lastTime=0;}
   function updateCapability(){enabled=fine.matches&&!reduced.matches&&!contrast.matches;root.classList.toggle('cursor-enabled',enabled);if(!enabled)hide();}
   function targetState(target){
    lastTarget=target;
-   if(target.closest('dialog[open],iframe,input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"],:disabled,[aria-disabled="true"]')){hide();return false;}
-   const photo=target.closest('.case-image,[data-image],#expand-house,#expand-plan,.project-img') || (target.matches('img')&&target.closest('.bw-project'));
-   if(!photo){hide();return false;}
+   if(!(target instanceof Element)||target.closest('dialog[open],iframe,input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"],:disabled,[aria-disabled="true"]')){hide();return false;}
+   const action=target.closest(actions);
+   // A label for a disabled control must not look clickable.
+   const disabledLabel=action?.matches('label[for]')&&document.getElementById(action.htmlFor)?.disabled;
+   goal=action&&!disabledLabel?1:0;
    return true;
   }
-  function paint(){
+  function paint(time){
    raf=0;if(!visible)return;
-   px+=(x-px)*.36;py+=(y-py)*.36;
-   pointer.style.transform=`translate3d(${px}px,${py}px,0)`;
-   if(Math.abs(x-px)+Math.abs(y-py)>.25)raf=requestAnimationFrame(paint);
+   const dt=lastTime?Math.min((time-lastTime)/1000,.025):1/60;lastTime=time;
+   velocity+=((goal-amount)*300-velocity*25)*dt;
+   amount+=velocity*dt;
+   if(Math.abs(goal-amount)<.001&&Math.abs(velocity)<.01){amount=goal;velocity=0;}
+   draw();
+   if(amount!==goal||velocity!==0)raf=requestAnimationFrame(paint);else lastTime=0;
   }
+  function schedule(){if(!raf)raf=requestAnimationFrame(paint);}
   document.addEventListener('pointermove',e=>{
    if(!enabled||e.pointerType!=='mouse'){hide();return;}
    x=e.clientX;y=e.clientY;
    if(!targetState(e.target))return;
-   if(!visible){px=x;py=y;visible=true;pointer.classList.add('is-visible');}
-   if(!raf)raf=requestAnimationFrame(paint);
+   // Position follows the real hotspot directly; only the silhouette is animated.
+   pointer.style.transform=`translate3d(${x}px,${y}px,0)`;
+   if(!visible){visible=true;amount=goal;velocity=0;draw();pointer.classList.add('is-visible');root.classList.add('cursor-active');}
+   schedule();
   },{passive:true});
   document.addEventListener('pointerout',e=>{if(!e.relatedTarget)hide();});
   document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hide();else pointer.classList.add('is-pressed');},{passive:true});
   document.addEventListener('pointerup',()=>pointer.classList.remove('is-pressed'),{passive:true});
   document.addEventListener('keydown',e=>{if(e.key==='Tab')hide();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
-  window.addEventListener('blur',hide);
+  window.addEventListener('blur',hide);window.addEventListener('pagehide',hide);
   window.addEventListener('scroll',()=>{
-   if(visible){const target=document.elementFromPoint(x,y);if(target&&target!==lastTarget)targetState(target);}
+   if(visible){const target=document.elementFromPoint(x,y);if(target&&target!==lastTarget&&targetState(target))schedule();}
   },{passive:true});
-  // Top-layer dialogs keep their native pointer; the decorative follower stays out.
   new MutationObserver(()=>{if(document.querySelector('dialog[open]'))hide();}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   [fine,reduced,contrast].forEach(query=>query.addEventListener('change',updateCapability));
-  updateCapability();
+  draw();updateCapability();
  }
 })();
