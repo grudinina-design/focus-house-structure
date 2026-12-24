@@ -91,14 +91,16 @@
   document.body.append(pointer);
   const path=pointer.querySelector('path'),shape=pointer.querySelector('svg');
   // Matching cubic segments let the arrow become a circle without crossfading.
-  const arrow=[12,3,15.07,10,18.13,17,21.2,24,18.13,22.33,15.07,20.67,12,19,8.93,20.67,5.87,22.33,2.8,24,5.87,17,8.93,10,12,3];
-  const circle=[12,5,15.866,5,19,8.134,19,12,19,15.866,15.866,19,12,19,8.134,19,5,15.866,5,12,5,8.134,8.134,5,12,5];
+  const arrow=[12.60191,4.37394,15.2673,10.45798,17.9327,16.54202,20.59809,22.62606,20.99936,23.54202,20.76069,23.76124,19.88206,23.28373,17.69402,22.09458,15.50598,20.90542,13.31794,19.71627,12.43931,19.23876,11.56069,19.23876,10.68206,19.71627,8.49402,20.90542,6.30598,22.09458,4.11794,23.28373,3.23931,23.76124,3.00064,23.54202,3.40191,22.62606,6.0673,16.54202,8.7327,10.45798,11.39809,4.37394,11.79936,3.45798,12.20064,3.45798,12.60191,4.37394];
+  const circle=[12,5,13.85652,5.0,15.63699,5.7375,16.94975,7.05025,18.2625,8.36301,19.0,10.14348,19.0,12.0,19.0,13.85652,18.2625,15.63699,16.94975,16.94975,15.63699,18.2625,13.85652,19.0,12.0,19.0,10.14348,19.0,8.36301,18.2625,7.05025,16.94975,5.7375,15.63699,5.0,13.85652,5.0,12.0,5.0,10.14348,5.7375,8.36301,7.05025,7.05025,8.36301,5.7375,10.14348,5.0,12.0,5.0];
   let enabled=false,visible=false,raf=0,x=0,y=0,amount=0,velocity=0,goal=0,lastTime=0,lastTarget=null;
   const actions='a[href],button,summary,[role="button"],label[for],input[type="checkbox"],input[type="radio"]';
   function draw(){
    const n=arrow.map((v,i)=>(v+(circle[i]-v)*amount).toFixed(3));
-   path.setAttribute('d',`M${n[0]} ${n[1]} C${n.slice(2,8).join(' ')} C${n.slice(8,14).join(' ')} C${n.slice(14,20).join(' ')} C${n.slice(20,26).join(' ')} Z`);
-   shape.style.transform=`translate(-12px,${-(3+9*amount)}px)`;
+   path.setAttribute('d',`M${n[0]} ${n[1]} `+Array.from({length:8},(_,i)=>'C'+n.slice(2+i*6,8+i*6).join(' ')).join(' ')+' Z');
+   const anchorY=(3.5+8.5*amount)*1.2;
+   shape.style.transformOrigin=`14.4px ${anchorY}px`;
+   shape.style.transform=`translate(-14.4px,${-anchorY}px) rotate(${-24*(1-amount)}deg)`;
    pointer.dataset.shape=goal?'circle':'arrow';
   }
   function hide(){visible=false;pointer.classList.remove('is-visible','is-pressed');root.classList.remove('cursor-active');cancelAnimationFrame(raf);raf=0;lastTime=0;}

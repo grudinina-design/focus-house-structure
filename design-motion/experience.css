@@ -19,7 +19,7 @@ html.intro-shown .bw-hero-image { animation:none; transform:none; }
 .focus-pointer { position:fixed; top:0; left:0; z-index:250; width:0; height:0; pointer-events:none; opacity:0; transition:opacity 120ms ease-out; }
 .focus-pointer.is-visible { opacity:1; }
 /* Compact arrow-to-circle cursor, with native fallback until the first mouse move. */
-.focus-pointer-shape { position:absolute; top:0; left:0; display:block; width:24px; height:28px; overflow:visible; }
+.focus-pointer-shape { position:absolute; top:0; left:0; display:block; width:28.8px; height:33.6px; overflow:visible; }
 .focus-pointer-shape path { transition:opacity 100ms ease-out; }
 .focus-pointer.is-pressed path { opacity:.75; }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
